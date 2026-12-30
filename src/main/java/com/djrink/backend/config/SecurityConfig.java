@@ -15,7 +15,7 @@ public class SecurityConfig {
  @Bean SecurityFilterChain securityFilterChain(HttpSecurity http)throws Exception{
   return http.csrf(csrf->csrf.disable())
    .authorizeHttpRequests(auth->auth.requestMatchers(HttpMethod.OPTIONS,"/**").permitAll()
-    .requestMatchers("/api/bookings","/actuator/health").permitAll()
+    .requestMatchers("/api/bookings","/actuator/health","/admin.html","/").permitAll()
     .requestMatchers("/api/admin/**").authenticated().anyRequest().denyAll())
    .httpBasic(Customizer.withDefaults()).build();
  }
