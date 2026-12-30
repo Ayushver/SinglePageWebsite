@@ -2954,9 +2954,10 @@
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem;padding-top:0.35rem;">
-              <button type="submit" class="btn btn--primary">Generate Booking Brief →</button>
+              <button type="submit" class="btn btn--primary" id="booking-submit">Send Booking Inquiry →</button>
               <button type="reset" class="btn btn--ghost" id="bk-reset">Clear Form</button>
             </div>
+            <p id="booking-feedback" role="status" aria-live="polite" style="min-height:1.5em;margin:0.8rem 0 0;color:var(--muted);font-size:0.9rem;"></p>
           </form>
         </div>
       </div>
@@ -3862,34 +3863,64 @@
       }
     };
 
+    const API_BASE_URL = 'https://djrink-spring-boot-production.up.railway.app';
+
     const BookingController = {
       latestBrief: '',
       init() {
         const form = document.getElementById('booking-form');
         const resetBtn = document.getElementById('bk-reset');
 
-        form.addEventListener('submit', e => {
+        form.addEventListener('submit', async e => {
           e.preventDefault();
           if (!this.validate()) {
             showToast('Please fix the highlighted required fields.');
             return;
           }
-          const val = id => document.getElementById(id).value.trim();
-          this.latestBrief = [
-            'BOOKING INQUIRY — DJ RINK (@djrinkindia)',
-            '----------------------------------------',
-            `Name:       ${val('bk-name')}`,
-            `Venue/Org:  ${val('bk-venue')}`,
-            `City:       ${val('bk-city')}`,
-            `Event Date: ${val('bk-date')}`,
-            `Event Type: ${val('bk-type')}`,
-            `Set Length: ${val('bk-length')}`,
-            `Budget:     ${val('bk-budget') || 'To be discussed'}`,
-            `Phone:      ${val('bk-phone')}`,
-            `Notes:      ${val('bk-notes') || 'None'}`
-          ].join('\n');
 
-          this.copyBrief();
+          const val = id => document.getElementById(id).value.trim();
+          const feedback = document.getElementById('booking-feedback');
+          const submitButton = document.getElementById('booking-submit');
+          const payload = {
+            name: val('bk-name'),
+            venue: val('bk-venue'),
+            city: val('bk-city'),
+            date: val('bk-date'),
+            eventType: val('bk-type'),
+            setLength: val('bk-length'),
+            budget: val('bk-budget'),
+            phone: val('bk-phone'),
+            notes: val('bk-notes')
+          };
+
+          submitButton.disabled = true;
+          submitButton.textContent = 'Sending...';
+          feedback.textContent = 'Sending your inquiry securely...';
+
+          try {
+            const response = await fetch(`${API_BASE_URL}/api/bookings`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) {
+              throw new Error(result.message || 'Unable to submit your inquiry. Please try again.');
+            }
+
+            feedback.textContent = `Thank you! Your inquiry has been saved. Reference: ${result.id}`;
+            feedback.style.color = '#72d69a';
+            form.reset();
+            this.latestBrief = '';
+            showToast('Booking inquiry saved successfully.');
+          } catch (error) {
+            feedback.textContent = error.message || 'Unable to connect to the booking server. Please try again.';
+            feedback.style.color = '#ff7777';
+            showToast('Inquiry could not be submitted. Please try again.');
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Send Booking Inquiry →';
+          }
         });
 
         form.querySelectorAll('input, select, textarea').forEach(el => {
