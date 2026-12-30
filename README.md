@@ -1,23 +1,56 @@
-# DJ RINK Backend
+# DJ RINK Website + Spring Boot Backend
 
-Spring Boot 3 REST API and admin dashboard for DJ RINK booking inquiries. The Angular public website remains in [AngularDJWebsite](https://github.com/Ayushver/AngularDJWebsite).
+This repository contains the public DJ RINK website and its Spring Boot backend.
 
-## Admin dashboard
-After deployment, open `https://YOUR-RAILWAY-DOMAIN/admin.html`. Sign in using `ADMIN_USERNAME` and `ADMIN_PASSWORD` configured in Railway. The dashboard lists every booking inquiry from the `bookings` table, with search, status filters, summary counts and CSV export. The dashboard shell is public; the data API remains protected with HTTP Basic authentication.
+## Deployment architecture
 
-## API
-- `POST /api/bookings` — public booking inquiry submission
-- `GET /api/admin/bookings` — protected list of all booking inquiries
-- `GET /actuator/health` — health check
+- **Public website:** Vercel serves the root `index.html`.
+- **Backend API:** Railway builds the Spring Boot application from the repository's root `Dockerfile`.
+- **Database:** Supabase PostgreSQL, connected only from the backend (database credentials must never be placed in browser code).
+- **Admin dashboard:** Served by Spring Boot at `/admin.html`; this is not a second Angular or Vercel frontend.
+
+## Booking flow
+
+The public booking form sends a JSON request to `POST /api/bookings`. The backend validates and stores it in the `bookings` table. The admin dashboard reads all saved inquiries from the protected `GET /api/admin/bookings` endpoint.
 
 Booking JSON fields: `name`, `venue`, `city`, `date` (YYYY-MM-DD), `eventType`, `setLength`, `budget`, `phone`, `notes`.
 
+## URLs
+
+- Public website: https://singlepagewebsite-sigma.vercel.app/
+- Backend API base: https://djrink-spring-boot-production.up.railway.app
+- Admin dashboard: https://djrink-spring-boot-production.up.railway.app/admin.html
+- Health check: https://djrink-spring-boot-production.up.railway.app/actuator/health
+
+The Railway service must be connected to this repository and have its environment variables configured before the backend URLs become active.
+
+## Admin dashboard
+
+Sign in using `ADMIN_USERNAME` and `ADMIN_PASSWORD` configured in Railway. The dashboard lists all booking inquiries in the `bookings` table and supports search, status filters, summary counts, refresh, and CSV export. The dashboard page can load publicly; the data API is protected with HTTP Basic authentication.
+
+## Required Railway variables
+
+Set these in Railway's service Variables. Do not commit real secrets:
+
+- `SUPABASE_DB_URL`: JDBC URL using the Supabase Session Pooler host, port 5432, database `postgres`, and `sslmode=require`.
+- `SUPABASE_DB_USERNAME`: Session Pooler username, normally `postgres.<PROJECT_REF>`.
+- `SUPABASE_DB_PASSWORD`: Supabase database password.
+- `ADMIN_USERNAME`: Admin login username.
+- `ADMIN_PASSWORD`: Admin password of at least 12 characters.
+- `FRONTEND_ORIGIN`: `https://singlepagewebsite-sigma.vercel.app`.
+
+Railway supplies `PORT` automatically.
+
+## Database migration
+
+Flyway runs `src/main/resources/db/migration/V1__create_bookings_table.sql` at backend startup and creates the `bookings` table. Hibernate uses schema validation and does not create tables automatically.
+
 ## Local run
-Set `SUPABASE_DB_URL`, `SUPABASE_DB_USERNAME`, `SUPABASE_DB_PASSWORD`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `FRONTEND_ORIGIN` as environment variables. Run `mvn spring-boot:run`.
 
-Flyway creates the bookings table on startup. Hibernate validates the schema; it does not auto-create tables.
+Set the variables above in your local environment, then run:
 
-## Railway
-Deploy this repository from its root. Set the environment variables listed in `.env.example`. Railway supplies `PORT` automatically. Use the Supabase PostgreSQL connection string in JDBC format with SSL enabled.
+```bash
+mvn spring-boot:run
+```
 
 Never commit database passwords or admin credentials.
