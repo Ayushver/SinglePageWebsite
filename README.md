@@ -5,7 +5,7 @@ This repository contains the public DJ RINK website and its Spring Boot backend.
 ## Deployment architecture
 
 - **Public website:** Vercel serves the root `index.html`.
-- **Backend API:** Railway builds the Spring Boot application from the repository's root `Dockerfile`.
+- **Backend API:** Render builds the Spring Boot application from the repository's root `Dockerfile`.
 - **Database:** Supabase PostgreSQL, connected only from the backend (database credentials must never be placed in browser code).
 - **Admin dashboard:** Served by Spring Boot at `/admin.html`; this is not a second Angular or Vercel frontend.
 
@@ -18,19 +18,19 @@ Booking JSON fields: `name`, `venue`, `city`, `date` (YYYY-MM-DD), `eventType`, 
 ## URLs
 
 - Public website: https://singlepagewebsite-sigma.vercel.app/
-- Backend API base: https://djrink-spring-boot-production.up.railway.app
-- Admin dashboard: https://djrink-spring-boot-production.up.railway.app/admin.html
-- Health check: https://djrink-spring-boot-production.up.railway.app/actuator/health
+- Backend API base: https://djrink-spring-boot-production.up.Render.app
+- Admin dashboard: https://djrink-spring-boot-production.up.Render.app/admin.html
+- Health check: https://djrink-spring-boot-production.up.Render.app/actuator/health
 
-The Railway service must be connected to this repository and have its environment variables configured before the backend URLs become active.
+The Render web service is connected to this repository. Configure its environment variables before the backend URLs become active.
 
 ## Admin dashboard
 
-Sign in using `ADMIN_USERNAME` and `ADMIN_PASSWORD` configured in Railway. The dashboard lists all booking inquiries in the `bookings` table and supports search, status filters, summary counts, refresh, and CSV export. The dashboard page can load publicly; the data API is protected with HTTP Basic authentication.
+Sign in using `ADMIN_USERNAME` and `ADMIN_PASSWORD` configured in Render. The dashboard lists all booking inquiries in the `bookings` table and supports search, status filters, summary counts, refresh, and CSV export. The dashboard page can load publicly; the data API is protected with HTTP Basic authentication.
 
-## Required Railway variables
+## Required Render variables
 
-Set these in Railway's service Variables. Do not commit real secrets:
+Set these in Render's service Variables. Do not commit real secrets:
 
 - `SUPABASE_DB_URL`: JDBC URL using the Supabase Session Pooler host, port 5432, database `postgres`, and `sslmode=require`.
 - `SUPABASE_DB_USERNAME`: Session Pooler username, normally `postgres.<PROJECT_REF>`.
@@ -39,7 +39,7 @@ Set these in Railway's service Variables. Do not commit real secrets:
 - `ADMIN_PASSWORD`: Admin password of at least 12 characters.
 - `FRONTEND_ORIGIN`: `https://singlepagewebsite-sigma.vercel.app`.
 
-Railway supplies `PORT` automatically.
+Render supplies `PORT` automatically.
 
 ## Database migration
 
