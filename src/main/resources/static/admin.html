@@ -29,13 +29,45 @@ function showDashboard(){ $("login").classList.add("hidden");$("dashboard").clas
 function showLogin(){ $("dashboard").classList.add("hidden");$("login").classList.remove("hidden"); }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function loadBookings(){
- $("statusLine").textContent="Loading inquiries…";
+ const statusLine=$("statusLine");
+ const refreshButton=$("refresh");
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),60000);
+ refreshButton.disabled=true;
+ statusLine.textContent="Connecting to the server… this can take up to 60 seconds if the free service is waking up.";
  try{
-  const res=await fetch("/api/admin/bookings",{headers:{Authorization:authHeader}});
-  if(res.status===401||res.status===403){authHeader="";showLogin();$("loginError").textContent="Login expired or credentials are incorrect. Please sign in again.";return;}
-  if(!res.ok)throw new Error("Server returned "+res.status);
-  allBookings=await res.json();render();
- }catch(e){$("statusLine").textContent="Could not load inquiries: "+e.message;}
+  const res=await fetch("/api/admin/bookings",{
+   method:"GET",
+   headers:{Authorization:authHeader,Accept:"application/json"},
+   cache:"no-store",
+   signal:controller.signal
+  });
+  if(res.status===401||res.status===403){
+   authHeader="";
+   showLogin();
+   $("loginError").textContent="Login expired or credentials are incorrect. Please sign in again.";
+   return;
+  }
+  if(!res.ok){
+   const detail=await res.text().catch(()=>"");
+   throw new Error("Server returned HTTP "+res.status+(detail?" — "+detail.slice(0,180):""));
+  }
+  const contentType=res.headers.get("content-type")||"";
+  if(!contentType.includes("application/json")) throw new Error("The server did not return JSON. Check the backend deployment.");
+  const data=await res.json();
+  if(!Array.isArray(data)) throw new Error("Unexpected API response: expected a list of bookings.");
+  allBookings=data;
+  render();
+ }catch(e){
+  if(e.name==="AbortError"){
+   statusLine.textContent="The server did not respond within 60 seconds. The Render service may be waking up or the API/database is stuck. Press Refresh to try again.";
+  }else{
+   statusLine.textContent="Could not load inquiries: "+e.message+". Press Refresh to retry.";
+  }
+ }finally{
+  clearTimeout(timeout);
+  refreshButton.disabled=false;
+ }
 }
 function render(){
  const count=s=>allBookings.filter(b=>b.status===s).length;
