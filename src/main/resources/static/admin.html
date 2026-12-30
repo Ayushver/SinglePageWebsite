@@ -23,51 +23,33 @@ main{max-width:1400px;margin:auto;padding:32px 22px}.top{display:flex;align-item
 </section>
 </main>
 <script>
-let authHeader="",allBookings=[];
+let csrfToken="",allBookings=[];
 const $=id=>document.getElementById(id);
 function showDashboard(){ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden"); }
 function showLogin(){ $("dashboard").classList.add("hidden");$("login").classList.remove("hidden"); }
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function getCsrfToken(){
+ const res=await fetch("/api/admin/auth/csrf",{method:"GET",credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
+ if(!res.ok) throw new Error("Could not initialise secure login (HTTP "+res.status+").");
+ const data=await res.json();
+ if(!data.token) throw new Error("The server did not provide a security token.");
+ csrfToken=data.token;return csrfToken;
+}
 async function loadBookings(){
- const statusLine=$("statusLine");
- const refreshButton=$("refresh");
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),60000);
- refreshButton.disabled=true;
- statusLine.textContent="Connecting to the server… this can take up to 60 seconds if the free service is waking up.";
+ const statusLine=$("statusLine"),refreshButton=$("refresh");
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
+ refreshButton.disabled=true;statusLine.textContent="Connecting to the server…";
  try{
-  const res=await fetch("/api/admin/bookings",{
-   method:"GET",
-   headers:{Authorization:authHeader,Accept:"application/json"},
-   cache:"no-store",
-   signal:controller.signal
-  });
-  if(res.status===401||res.status===403){
-   authHeader="";
-   showLogin();
-   $("loginError").textContent="Login expired or credentials are incorrect. Please sign in again.";
-   return;
-  }
-  if(!res.ok){
-   const detail=await res.text().catch(()=>"");
-   throw new Error("Server returned HTTP "+res.status+(detail?" — "+detail.slice(0,180):""));
-  }
+  const res=await fetch("/api/admin/bookings",{method:"GET",credentials:"same-origin",headers:{Accept:"application/json"},cache:"no-store",signal:controller.signal});
+  if(res.status===401||res.status===403){showLogin();$("loginError").textContent="Your session has expired. Please sign in again.";return;}
+  if(!res.ok) throw new Error("Server returned HTTP "+res.status+".");
   const contentType=res.headers.get("content-type")||"";
-  if(!contentType.includes("application/json")) throw new Error("The server did not return JSON. Check the backend deployment.");
-  const data=await res.json();
-  if(!Array.isArray(data)) throw new Error("Unexpected API response: expected a list of bookings.");
-  allBookings=data;
-  render();
+  if(!contentType.includes("application/json")) throw new Error("The server did not return JSON.");
+  const data=await res.json();if(!Array.isArray(data)) throw new Error("Unexpected API response.");
+  allBookings=data;render();
  }catch(e){
-  if(e.name==="AbortError"){
-   statusLine.textContent="The server did not respond within 60 seconds. The Render service may be waking up or the API/database is stuck. Press Refresh to try again.";
-  }else{
-   statusLine.textContent="Could not load inquiries: "+e.message+". Press Refresh to retry.";
-  }
- }finally{
-  clearTimeout(timeout);
-  refreshButton.disabled=false;
- }
+  statusLine.textContent=e.name==="AbortError"?"The server did not respond within 60 seconds. Press Refresh to retry.":"Could not load inquiries: "+e.message+" Press Refresh to retry.";
+ }finally{clearTimeout(timeout);refreshButton.disabled=false;}
 }
 function render(){
  const count=s=>allBookings.filter(b=>b.status===s).length;
@@ -83,7 +65,24 @@ function csv(){
  const data=[cols.join(","),...allBookings.map(b=>cols.map(k=>quote(b[k])).join(","))].join("\r\n");
  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"}));a.href=url;a.download="djrink-booking-inquiries.csv";a.click();URL.revokeObjectURL(url);
 }
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();authHeader="Basic "+btoa(unescape(encodeURIComponent($("username").value+":"+$("password").value)));$("loginError").textContent="";showDashboard();await loadBookings();});
-$("refresh").addEventListener("click",loadBookings);$("logout").addEventListener("click",()=>{authHeader="";allBookings=[];$("password").value="";showLogin();});
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("loginForm").querySelector('button[type="submit"]');
+ button.disabled=true;$("loginError").textContent="Signing in…";
+ try{
+  await getCsrfToken();
+  const body=new URLSearchParams({username:$("username").value,password:$("password").value});
+  const res=await fetch("/api/admin/auth/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/x-www-form-urlencoded","X-CSRF-TOKEN":csrfToken,Accept:"application/json"},body});
+  if(!res.ok){$("loginError").textContent=res.status===401?"Incorrect username or password. Please try again.":"Login failed (HTTP "+res.status+").";return;}
+  $("password").value="";$("loginError").textContent="";showDashboard();await loadBookings();
+ }catch(err){$("loginError").textContent=err.message||"Unable to sign in. Please try again.";}
+ finally{button.disabled=false;}
+});
+$("refresh").addEventListener("click",loadBookings);
+$("logout").addEventListener("click",async()=>{
+ try{
+  if(!csrfToken) await getCsrfToken();
+  await fetch("/api/admin/auth/logout",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-TOKEN":csrfToken}});
+ }finally{allBookings=[];csrfToken="";$("password").value="";showLogin();$("loginError").textContent="You have been signed out.";}
+});
 $("search").addEventListener("input",render);$("status").addEventListener("change",render);$("csv").addEventListener("click",csv);
 </script></body></html>
