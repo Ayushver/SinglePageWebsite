@@ -6,6 +6,6 @@ import org.springframework.web.servlet.config.annotation.*;
 public class WebConfig implements WebMvcConfigurer {
  @Value("${app.cors.allowed-origin:http://localhost:4200}") private String allowedOrigin;
  @Override public void addCorsMappings(CorsRegistry registry){
-  registry.addMapping("/api/**").allowedOrigins(allowedOrigin).allowedMethods("GET","POST","PUT","PATCH","DELETE","OPTIONS").allowedHeaders("Authorization","Content-Type");
+  registry.addMapping("/api/**").allowedOrigins(allowedOrigin).allowedOriginPatterns("https://*.vercel.app").allowedMethods("GET","POST","PUT","PATCH","DELETE","OPTIONS").allowedHeaders("Authorization","Content-Type").maxAge(3600);
  }
 }
