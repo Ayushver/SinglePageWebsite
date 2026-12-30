@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DJ RINK | Admin Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#121624;--line:#252b3b;--muted:#9ba4b8;--text:#f4f6fb;--accent:#b7ff38;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#20233b 0,transparent 34%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}
+main{max-width:1400px;margin:auto;padding:32px 22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{font-size:13px;letter-spacing:.22em;color:var(--accent);font-weight:800}.top h1{font-size:clamp(27px,4vw,42px);margin:8px 0 0}.sub{color:var(--muted);margin-top:7px}.btn{border:1px solid var(--line);background:#1b2131;color:var(--text);padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:650}.btn.primary{background:var(--accent);color:#10140a;border-color:var(--accent)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.login,.panel,.stat{background:rgba(18,22,36,.92);border:1px solid var(--line);border-radius:16px}.login{max-width:460px;margin:70px auto;padding:26px}.login h2{margin-top:0}.field{display:grid;gap:7px;margin:14px 0}.field label{color:var(--muted);font-size:13px}.field input,.search{width:100%;background:#0c101b;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--text);outline:none}.field input:focus,.search:focus{border-color:var(--accent)}.error{color:var(--red);min-height:20px;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{padding:18px}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:30px;margin-top:9px}.panel{padding:18px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.toolbar .search{flex:1;min-width:220px}.toolbar select{background:#0c101b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:980px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}td{font-size:14px}.muted{color:var(--muted)}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#283044;font-size:11px;font-weight:800}.pill.PENDING{color:#ffd37b}.pill.CONFIRMED{color:var(--accent)}.pill.CANCELLED{color:#ff8798}.notes{max-width:230px;white-space:pre-wrap;overflow-wrap:anywhere}.empty{text-align:center;color:var(--muted);padding:35px}.status{font-size:13px;color:var(--muted);margin:10px 0}.hidden{display:none!important}
+@media(max-width:760px){main{padding:22px 14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}.top .btn{padding:9px 11px}}
+</style></head>
+<body>
+<main>
+<section id="login" class="login">
+ <div class="brand">DJ RINK • PRIVATE AREA</div><h2>Admin sign in</h2><p class="sub">Sign in with the admin credentials configured in Railway.</p>
+ <form id="loginForm"><div class="field"><label for="username">Username</label><input id="username" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><div id="loginError" class="error"></div><button class="btn primary" type="submit">Sign in</button></form>
+</section>
+<section id="dashboard" class="hidden">
+ <header class="top"><div><div class="brand">DJ RINK • MANAGEMENT</div><h1>Booking inquiries</h1><div class="sub">All booking inquiries stored in your connected database.</div></div><div><button id="refresh" class="btn">↻ Refresh</button> <button id="logout" class="btn">Sign out</button></div></header>
+ <div class="stats"><div class="stat"><span>Total inquiries</span><strong id="total">0</strong></div><div class="stat"><span>Pending</span><strong id="pending">0</strong></div><div class="stat"><span>Confirmed</span><strong id="confirmed">0</strong></div><div class="stat"><span>Cancelled</span><strong id="cancelled">0</strong></div></div>
+ <section class="panel"><div class="toolbar"><input id="search" class="search" placeholder="Search name, phone, venue, city or event…"><select id="status"><option value="">All statuses</option><option>PENDING</option><option>CONFIRMED</option><option>CANCELLED</option></select><button id="csv" class="btn">Export CSV</button></div><div id="statusLine" class="status">Loading inquiries…</div><div class="table-wrap"><table><thead><tr><th>Received</th><th>Customer</th><th>Phone</th><th>Event</th><th>Event date</th><th>Venue / City</th><th>Budget</th><th>Status</th><th>Notes</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</section>
+</main>
+<script>
+let authHeader="",allBookings=[];
+const $=id=>document.getElementById(id);
+function showDashboard(){ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden"); }
+function showLogin(){ $("dashboard").classList.add("hidden");$("login").classList.remove("hidden"); }
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadBookings(){
+ $("statusLine").textContent="Loading inquiries…";
+ try{
+  const res=await fetch("/api/admin/bookings",{headers:{Authorization:authHeader}});
+  if(res.status===401||res.status===403){authHeader="";showLogin();$("loginError").textContent="Login expired or credentials are incorrect. Please sign in again.";return;}
+  if(!res.ok)throw new Error("Server returned "+res.status);
+  allBookings=await res.json();render();
+ }catch(e){$("statusLine").textContent="Could not load inquiries: "+e.message;}
+}
+function render(){
+ const count=s=>allBookings.filter(b=>b.status===s).length;
+ $("total").textContent=allBookings.length;$("pending").textContent=count("PENDING");$("confirmed").textContent=count("CONFIRMED");$("cancelled").textContent=count("CANCELLED");
+ const q=$("search").value.trim().toLowerCase(),s=$("status").value;
+ const filtered=allBookings.filter(b=>(!s||b.status===s)&&[b.name,b.phone,b.venue,b.city,b.eventType,b.notes,b.budget].some(v=>String(v??"").toLowerCase().includes(q)));
+ $("statusLine").textContent=filtered.length+" of "+allBookings.length+" inquiries";
+ $("rows").innerHTML=filtered.length?filtered.map(b=>'<tr><td>'+esc(b.createdAt?new Date(b.createdAt).toLocaleString():"—")+'</td><td><strong>'+esc(b.name)+'</strong><div class="muted">'+esc(b.eventType)+'</div></td><td>'+esc(b.phone)+'</td><td>'+esc(b.eventType)+'<div class="muted">'+esc(b.setLength||"")+'</div></td><td>'+esc(b.date||"—")+'</td><td>'+esc(b.venue)+'<div class="muted">'+esc(b.city)+'</div></td><td>'+esc(b.budget||"—")+'</td><td><span class="pill '+esc(b.status)+'">'+esc(b.status)+'</span></td><td class="notes">'+esc(b.notes||"—")+'</td></tr>').join(""):'<tr><td colspan="9" class="empty">No inquiries found.</td></tr>';
+}
+function csv(){
+ const cols=["id","name","phone","venue","city","date","eventType","setLength","budget","status","notes","createdAt"];
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const data=[cols.join(","),...allBookings.map(b=>cols.map(k=>quote(b[k])).join(","))].join("\r\n");
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"}));a.href=url;a.download="djrink-booking-inquiries.csv";a.click();URL.revokeObjectURL(url);
+}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();authHeader="Basic "+btoa(unescape(encodeURIComponent($("username").value+":"+$("password").value)));$("loginError").textContent="";showDashboard();await loadBookings();});
+$("refresh").addEventListener("click",loadBookings);$("logout").addEventListener("click",()=>{authHeader="";allBookings=[];$("password").value="";showLogin();});
+$("search").addEventListener("input",render);$("status").addEventListener("change",render);$("csv").addEventListener("click",csv);
+</script></body></html>
