@@ -2880,7 +2880,7 @@
             <div class="eyebrow"><span class="eyebrow__num">07</span> Booking</div>
             <h2 class="display-title">Book <em>DJ RINK.</em></h2>
             <p class="lead">
-              Clubs, festivals, luxury weddings, corporate events, and international tours. Fill in the brief below to generate a clean, copyable inquiry — no backend submission required.
+              Clubs, festivals, luxury weddings, corporate events, and international tours. Fill in the brief below and submit it securely. Your inquiry will be saved and shared with the DJ RINK management team.
             </p>
           </div>
         </div>
@@ -3898,14 +3898,32 @@
           feedback.textContent = 'Sending your inquiry securely...';
 
           try {
-            const response = await fetch(`${API_BASE_URL}/api/bookings`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            const result = await response.json().catch(() => ({}));
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 45000);
+            let response;
+            let responseText = '';
+            try {
+              response = await fetch(`${API_BASE_URL}/api/bookings`, {
+                method: 'POST',
+                mode: 'cors',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+              });
+              responseText = await response.text();
+            } finally {
+              clearTimeout(timeoutId);
+            }
+            let result = {};
+            try { result = responseText ? JSON.parse(responseText) : {}; } catch (_) {}
             if (!response.ok) {
-              throw new Error(result.message || 'Unable to submit your inquiry. Please try again.');
+              const validationMessage = Array.isArray(result.errors)
+                ? result.errors.map(item => item.defaultMessage || item.message || item).join(', ')
+                : '';
+              throw new Error(validationMessage || result.message || responseText || `Server error (HTTP ${response.status}). Please try again.`);
+            }
+            if (!result.id) {
+              throw new Error('The server response was incomplete. Please contact the site team before retrying.');
             }
 
             feedback.textContent = `Thank you! Your inquiry has been saved. Reference: ${result.id}`;
@@ -3914,9 +3932,14 @@
             this.latestBrief = '';
             showToast('Booking inquiry saved successfully.');
           } catch (error) {
-            feedback.textContent = error.message || 'Unable to connect to the booking server. Please try again.';
+            const message = error.name === 'AbortError'
+              ? 'The booking server took too long to respond. Please try again in a moment.'
+              : (error instanceof TypeError
+                ? 'Could not reach the booking server. Please check your connection and try again.'
+                : (error.message || 'Unable to submit your inquiry. Please try again.'));
+            feedback.textContent = message;
             feedback.style.color = '#ff7777';
-            showToast('Inquiry could not be submitted. Please try again.');
+            showToast(message);
           } finally {
             submitButton.disabled = false;
             submitButton.textContent = 'Send Booking Inquiry →';
