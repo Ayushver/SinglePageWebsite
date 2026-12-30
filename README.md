@@ -18,11 +18,11 @@ Booking JSON fields: `name`, `venue`, `city`, `date` (YYYY-MM-DD), `eventType`, 
 ## URLs
 
 - Public website: https://singlepagewebsite-sigma.vercel.app/
-- Backend API base: https://djrink-spring-boot-production.up.Render.app
-- Admin dashboard: https://djrink-spring-boot-production.up.Render.app/admin.html
-- Health check: https://djrink-spring-boot-production.up.Render.app/actuator/health
+- Backend API base: https://djrink-spring-boot.onrender.com
+- Admin dashboard: https://djrink-spring-boot.onrender.com/admin.html
+- Health check: https://djrink-spring-boot.onrender.com/actuator/health
 
-The Render web service is connected to this repository. Configure its environment variables before the backend URLs become active.
+The Render web service is connected to this repository. Configure the required environment variables before the backend URLs become active.
 
 ## Admin dashboard
 
@@ -30,9 +30,9 @@ Sign in using `ADMIN_USERNAME` and `ADMIN_PASSWORD` configured in Render. The da
 
 ## Required Render variables
 
-Set these in Render's service Variables. Do not commit real secrets:
+Set these in the Render service Environment tab. Do not commit real secrets:
 
-- `SUPABASE_DB_URL`: JDBC URL using the Supabase Session Pooler host, port 5432, database `postgres`, and `sslmode=require`.
+- `SUPABASE_DB_URL`: JDBC URL in this format: `jdbc:postgresql://<SESSION_POOLER_HOST>:5432/postgres?sslmode=require`. Copy the actual Session Pooler host from Supabase Connect; do not guess it.
 - `SUPABASE_DB_USERNAME`: Session Pooler username, normally `postgres.<PROJECT_REF>`.
 - `SUPABASE_DB_PASSWORD`: Supabase database password.
 - `ADMIN_USERNAME`: Admin login username.
