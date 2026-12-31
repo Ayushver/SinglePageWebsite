@@ -2550,66 +2550,57 @@
     @media (prefers-reduced-motion: reduce) { #hero .portrait-frame img, #hero .portrait-frame:hover img, #hero .hero__media::before { animation: none; } }
   </style>
   <style id="hero-mobile-photo-blend">
-    /* Full, uncropped photo over a softly extended background on mobile. */
+    /* Center the complete landscape photo first, then the headline and calls to action. */
     @media (max-width: 920px) {
-      #hero { background: #120c17; min-height: 100svh; }
+      #hero { background: #120c17; min-height: 0; }
       #hero #hero-backdrop {
-        display: block; inset: 0;
-        background-size: cover; background-position: 53% center;
+        display: block; inset: 0; background-size: cover; background-position: center;
         filter: blur(28px) saturate(1.1); transform: scale(1.16);
-        opacity: .59; pointer-events: none;
+        opacity: .56; pointer-events: none;
       }
       #hero .hero__scrim {
-        background: linear-gradient(180deg, rgba(12,8,9,.68) 0%, rgba(16,9,19,.13) 40%, rgba(12,8,9,.65) 77%, rgba(12,8,9,.90) 100%);
+        background: linear-gradient(180deg, rgba(12,8,9,.12), rgba(16,9,19,.20) 35%, rgba(12,8,9,.68) 70%, rgba(12,8,9,.88));
       }
       #hero .hero__grid {
         display: grid; grid-template-columns: minmax(0,1fr);
-        grid-template-rows: auto auto auto auto;
-        justify-content: stretch; align-content: center; align-items: center;
-        gap: 1rem; padding-block: 1.3rem 1.8rem;
-        min-height: calc(100svh - var(--nav-height) - 44px);
+        grid-template-rows: auto auto auto;
+        justify-content: stretch; align-content: start; align-items: center;
+        justify-items: center; min-height: 0;
+        flex: 0 0 auto; gap: 1.2rem; padding-block: 0 2.15rem;
       }
       #hero .hero__copy { display: contents; }
-      #hero .hero__eyebrow-row {
-        grid-row: 1; margin: 0; justify-content: flex-start;
-        align-self: center; max-width: 100%;
-      }
+      #hero .hero__eyebrow-row { display: none; }
       #hero .hero__media {
-        grid-column: 1; grid-row: 2; position: relative;
+        grid-column: 1; grid-row: 1; position: relative;
         inset: auto; justify-self: center; transform: none;
         width: 100vw; height: auto; aspect-ratio: 1672 / 941;
-        max-height: none; min-height: 0; overflow: visible;
-        margin-block: .15rem -.2rem;
+        max-height: none; min-height: 0; overflow: hidden; margin: 0;
       }
       #hero .portrait-frame {
         position: absolute; inset: 0; width: 100%; height: 100%;
         overflow: hidden; background: transparent;
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent);
       }
       #hero .portrait-frame img, #hero .portrait-frame:hover img {
         object-fit: contain; object-position: center;
         transform: none; animation: none;
         filter: none; width: 100%; height: 100%;
       }
-      #hero .hero__media::after {
-        background: linear-gradient(180deg, rgba(12,8,9,.10), transparent 18%, transparent 76%, rgba(12,8,9,.17));
-      }
-      #hero .hero__media::before { opacity: .35; }
+      #hero .hero__media::after { background: linear-gradient(180deg, transparent 75%, rgba(12,8,9,.12)); }
+      #hero .hero__media::before { opacity: .25; }
       #hero .hero__title {
-        grid-row: 3; align-self: center; justify-self: start;
-        font-size: clamp(2.75rem, 10.3vw, 5.1rem);
-        line-height: 1; max-width: 100%; text-shadow: 0 2px 15px rgba(0,0,0,.48);
+        grid-row: 2; width: 100%; align-self: center; justify-self: center;
+        text-align: center; font-size: clamp(2.75rem, 10.3vw, 5.1rem);
+        line-height: 1.02; max-width: 100%; text-shadow: 0 2px 15px rgba(0,0,0,.48);
       }
+      #hero .hero__title em { display: block; margin-top: .1em; }
       #hero .hero__ctas {
-        grid-row: 4; width: 100%; max-width: 100%; margin-top: .2rem;
-        display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+        grid-row: 3; width: min(100%, 420px); max-width: 100%;
+        margin: .2rem 0 0; justify-self: center; align-self: center;
+        display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem;
       }
-      #hero .hero__ctas .btn:not(.hero-music-toggle) { flex: 1 1 130px; }
-      #hero .hero__ctas .hero-music-toggle {
-        flex: 0 1 auto; min-height: 42px; padding: .55rem .8rem;
-        background: rgba(12,8,9,.38); box-shadow: none;
-      }
+      #hero .hero__ctas .btn { min-width: 0; padding-inline: .55rem; white-space: normal; text-align: center; }
     }
   </style>
 </head>
@@ -2693,8 +2684,6 @@
           <div class="hero__ctas">
             <a href="#mixer" class="btn btn--primary">Explore Mixer →</a>
             <a href="#booking" class="btn btn--ghost">Book DJ RINK</a>
-            <button type="button" class="btn btn--ghost hero-music-toggle" id="hero-music-toggle" aria-pressed="false">▶ Play music</button>
-            <audio id="hero-music" src="./djrink-hero-original.mp3" preload="none" loop></audio>
           </div>
           <div class="hero__meta">
             <div>Experience<strong>20+ Years Live</strong></div>
@@ -4264,28 +4253,6 @@ document.querySelectorAll('#achievements .ach-row').forEach(function (row) {
   update();
 });
 </script>
-<script>
-(() => {
-  const music = document.getElementById('hero-music');
-  const toggle = document.getElementById('hero-music-toggle');
-  if (!music || !toggle) return;
-  music.volume = 0.65;
-  function sync() {
-    toggle.setAttribute('aria-pressed', String(!music.paused));
-    toggle.textContent = music.paused ? '▶ Play music' : 'Ⅱ Pause music';
-  }
-  toggle.addEventListener('click', async () => {
-    if (!music.paused) { music.pause(); return; }
-    try { await music.play(); } catch (error) { toggle.textContent = 'Retry music'; }
-  });
-  music.addEventListener('play', sync);
-  music.addEventListener('pause', sync);
-  music.addEventListener('error', () => { toggle.textContent = 'Music unavailable'; });
-  document.querySelectorAll('a[href="#mixer"], a[href="#booking"]').forEach(link => link.addEventListener('click', () => music.pause()));
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => { if (!entries[0].isIntersecting) music.pause(); }, { threshold: 0.15 }).observe(document.getElementById('hero'));
-  }
-})();
-</script>
+
 </body>
 </html>
