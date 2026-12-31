@@ -2647,47 +2647,16 @@
       .brand .brand-logo { width: 108px; }
     }
   </style>
-  <style id="hero-video-blend">
-    /* A quiet, edge-to-edge performance backdrop using the supplied portrait clip. */
-    #hero { background: #100b12; }
-    #hero #hero-backdrop {
-      display: block; inset: 0; background-image: url('./hero-video-poster.jpg');
-      background-size: cover; background-position: center 48%;
-      opacity: .30; filter: blur(44px) saturate(.8); transform: scale(1.12);
-    }
-    #hero .hero__scrim { background: linear-gradient(180deg, rgba(14,9,13,.55), rgba(14,9,13,.30) 45%, #100b12); }
-    #hero .hero__media { border: 0; border-radius: 0; overflow: hidden; }
-    #hero .portrait-frame { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; overflow: hidden; -webkit-mask-image: none; mask-image: none; }
-    #hero-background-video {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: contain; object-position: center;
-      opacity: .68; filter: saturate(.88); pointer-events: none;
-      -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 82%, transparent);
-      mask-image: linear-gradient(180deg, transparent, #000 10%, #000 82%, transparent);
-    }
-    #hero .hero__media::before { animation: none; background: none; }
-    #hero .hero__media::after {
-      background: linear-gradient(180deg, rgba(16,11,18,.2), transparent 23%, transparent 69%, #100b12);
-    }
-    #hero .hero__ctas { position: relative; z-index: 3; }
-    @media(min-width: 921px) {
-      #hero .hero__grid { isolation: isolate; }
-      #hero .hero__media { position: absolute; inset: 0 -5% 0 34%; width: auto; height: 100%; aspect-ratio: auto; align-self: stretch; }
-      #hero .portrait-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
-      #hero-background-video { object-position: 66% 50%; }
-      #hero .hero__media::after { background: linear-gradient(90deg,#100b12,transparent 27%,transparent 80%,#100b12),linear-gradient(180deg,#100b12 0%,transparent 18%,transparent 77%,#100b12 100%); }
-      #hero .hero__copy { position: relative; z-index: 2; }
-    }
+  <style id="about-performance-video-style">
+    #about { padding-top: clamp(1rem, 3vw, 2.5rem); }
+    #about .about-grid { align-items: center; }
+    .about-performance { min-width: 0; }
+    .about-video-stage { position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; }
+    .about-video-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('./hero-video-poster.jpg') center / cover no-repeat; filter: blur(36px) saturate(.85); opacity: .23; transform: scale(1.15); -webkit-mask-image: radial-gradient(ellipse, #000 15%, transparent 73%); mask-image: radial-gradient(ellipse, #000 15%, transparent 73%); }
+    #about-performance-video { display: block; width: min(100%, 360px); aspect-ratio: 480 / 854; height: auto; max-height: 640px; object-fit: contain; border-radius: 10px; background: #100b12; }
     @media(max-width: 920px) {
-      #hero .hero__grid { grid-template-rows: auto auto; gap: .75rem; padding-block: 0 1.65rem; }
-      #hero .hero__media { position: relative; grid-row: 1; width: 100vw; height: clamp(360px,64svh,640px); aspect-ratio: auto; margin: 0; }
-      #hero-background-video { opacity: .72; object-fit: contain; }
-      #hero .hero__ctas { grid-row: 2; margin-top: 0; }
-      #hero .hero__media::after { background: linear-gradient(90deg, #100b12 0%, transparent 7%, transparent 93%, #100b12 100%),linear-gradient(180deg,rgba(16,11,18,.45),transparent 15%,transparent 76%,#100b12); }
-    }
-    @media(prefers-reduced-motion: reduce) {
-      #hero-background-video { display: none; }
-      #hero .portrait-frame { background: url('./hero-video-poster.jpg') center / contain no-repeat; opacity: .65; }
+      #about .about-grid { grid-template-columns: minmax(0,1fr); gap: 1.75rem; }
+      #about-performance-video { width: min(100%, 360px); }
     }
   </style>
 </head>
@@ -2776,7 +2745,7 @@
         <div class="hero__media">
           <div class="hero__aura" aria-hidden="true"></div>
           <figure class="portrait-frame" style="margin:0;">
-            <video id="hero-background-video" autoplay muted loop playsinline preload="metadata" poster="./hero-video-poster.jpg" aria-hidden="true" tabindex="-1"><source src="./hero-video.mp4" type="video/mp4"></video>
+            <img id="hero-portrait" alt="DJ performing at Royale Club with green lasers and a cheering crowd" />
             <figcaption class="portrait-frame__caption">
               <div>
                 <div class="portrait-frame__tag">Reference Portrait</div>
@@ -2812,23 +2781,11 @@
 
     <section id="about" class="section">
       <div class="container about-grid">
-        <div class="reveal">
-          <div class="vinyl-card" id="vinyl-card" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle spinning vinyl record preview">
-            <div class="vinyl-stage">
-              <div class="vinyl-disc" id="vinyl-disc">
-                <div class="vinyl-label">
-                  <img id="vinyl-art" alt="DJ RINK vinyl disc artwork" />
-                </div>
-              </div>
-              <div class="tonearm" id="tonearm" aria-hidden="true"></div>
-            </div>
-            <div class="vinyl-card__foot">
-              <div>
-                <div class="vinyl-card__title">Side A · Console Craft</div>
-                <div class="vinyl-card__sub">Two decades behind the decks</div>
-              </div>
-              <span class="badge" id="vinyl-badge">Tap to Spin</span>
-            </div>
+        <div class="about-performance reveal">
+          <div class="about-video-stage">
+            <video id="about-performance-video" autoplay muted loop playsinline controls preload="metadata" poster="./hero-video-poster.jpg" aria-label="DJ RINK live performance video">
+              <source src="./hero-video.mp4" type="video/mp4">
+            </video>
           </div>
         </div>
 
@@ -3317,17 +3274,9 @@
     }
 
     function hydrateAssets() {
-      const heroVideo = document.getElementById('hero-background-video');
-      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const applyVideoMotion = () => {
-        if (motionPreference.matches) { heroVideo.autoplay = false; heroVideo.pause(); }
-        else { heroVideo.muted = true; heroVideo.play().catch(() => {}); }
-      };
-      applyVideoMotion();
-      if (motionPreference.addEventListener) motionPreference.addEventListener('change', applyVideoMotion);
-      document.getElementById('vinyl-art').src = ASSETS.vinyl;
+      document.getElementById('hero-portrait').src = ASSETS.portrait;
       document.getElementById('flyer-img').src = ASSETS.flyer;
-
+      document.getElementById('hero-backdrop').style.backgroundImage = `url("${ASSETS.portrait}")`;
     }
 
     const ThemeController = {
@@ -3407,30 +3356,6 @@
           }, { rootMargin: '-40% 0px -50% 0px' });
           sections.forEach(s => obs.observe(s));
         }
-      }
-    };
-
-    const VinylController = {
-      spinning: false,
-      init() {
-        const card = document.getElementById('vinyl-card');
-        const disc = document.getElementById('vinyl-disc');
-        const arm = document.getElementById('tonearm');
-        const badge = document.getElementById('vinyl-badge');
-        const toggle = () => {
-          this.spinning = !this.spinning;
-          disc.classList.toggle('is-spinning', this.spinning);
-          arm.classList.toggle('is-engaged', this.spinning);
-          card.setAttribute('aria-pressed', String(this.spinning));
-          badge.textContent = this.spinning ? 'Spinning · Tap to Stop' : 'Tap to Spin';
-        };
-        card.addEventListener('click', toggle);
-        card.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggle();
-          }
-        });
       }
     };
 
@@ -4273,7 +4198,11 @@
       hydrateAssets();
       ThemeController.init();
       NavController.init();
-      VinylController.init();
+      const performanceVideo = document.getElementById('about-performance-video');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        performanceVideo.autoplay = false;
+        performanceVideo.pause();
+      }
       AudioMixerEngine.init();
       WaveformRenderer.init();
       ReleasesController.init();
