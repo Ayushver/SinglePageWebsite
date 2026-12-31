@@ -2657,12 +2657,21 @@
     #about { padding-top: clamp(1rem, 3vw, 2.5rem); }
     #about .about-grid { align-items: center; }
     .about-performance { min-width: 0; }
-    .about-video-stage { position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; }
-    .about-video-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('./hero-video-poster.jpg') center / cover no-repeat; filter: blur(36px) saturate(.85); opacity: .23; transform: scale(1.15); -webkit-mask-image: radial-gradient(ellipse, #000 15%, transparent 73%); mask-image: radial-gradient(ellipse, #000 15%, transparent 73%); }
-    #about-performance-video { display: block; width: min(100%, 360px); aspect-ratio: 480 / 854; height: auto; max-height: 640px; object-fit: contain; border-radius: 10px; background: #100b12; }
+    .about-video-stage { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 0; overflow: hidden; background: #100b12; }
+    .performance-reel { display: block; width: 100%; min-width: 0; height: auto; aspect-ratio: 480 / 854; object-fit: cover; border: 0; border-radius: 0; margin: 0; padding: 0; background: #100b12; }
+    .reel-playback-control { display: flex; justify-content: flex-end; margin-top: .35rem; }
+    .reel-playback-control button { background: transparent; border: 0; color: var(--muted); font: inherit; font-size: .78rem; cursor: pointer; padding: .35rem .5rem; min-height: 32px; }
+    .reel-playback-control button:hover { color: var(--ink); }
+    .reel-playback-control button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
     @media(max-width: 920px) {
-      #about .about-grid { grid-template-columns: minmax(0,1fr); gap: 1.75rem; }
-      #about-performance-video { width: min(100%, 360px); }
+      #about .about-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+      .about-video-stage { grid-template-columns: minmax(0,1fr); max-width: 430px; margin-inline: auto; }
+      .performance-reel:not(.is-active) { display: none; }
+      .reel-playback-control { max-width: 430px; margin-inline: auto; }
+    }
+    @media(max-width: 480px) {
+      #about .about-grid { padding-inline: 0; }
+      .reel-playback-control { padding-inline: .75rem; }
     }
   </style>
   <style id="full-viewport-photo-banner">
@@ -2853,11 +2862,18 @@
     <section id="about" class="section">
       <div class="container about-grid">
         <div class="about-performance reveal">
-          <div class="about-video-stage">
-            <video id="about-performance-video" autoplay muted loop playsinline controls preload="metadata" poster="./hero-video-poster.jpg" aria-label="DJ RINK live performance video">
-              <source src="./hero-video-with-audio.mp4" type="video/mp4">
+          <div class="about-video-stage" id="performance-reels" aria-label="DJ RINK performance reels">
+            <video class="performance-reel is-active" muted playsinline preload="metadata" poster="./hero-video-poster.jpg" aria-label="Remix Alert performance">
+              <source src="./hero-video.mp4" type="video/mp4">
+            </video>
+            <video class="performance-reel" muted playsinline preload="metadata" poster="./reel-vagalumme.jpg" aria-label="Vagalumme performance">
+              <source src="./reel-vagalumme.mp4" type="video/mp4">
+            </video>
+            <video class="performance-reel" muted playsinline preload="metadata" poster="./reel-love.jpg" aria-label="Love is back on my playlist performance">
+              <source src="./reel-love.mp4" type="video/mp4">
             </video>
           </div>
+          <div class="reel-playback-control"><button type="button" id="reels-playback-toggle" aria-controls="performance-reels">Pause reels</button></div>
         </div>
 
         <div class="about-details reveal">
@@ -4119,16 +4135,87 @@
       els.forEach(el => obs.observe(el));
     }
 
+    const ReelGalleryController = {
+      init() {
+        const stage = document.getElementById('performance-reels');
+        const toggle = document.getElementById('reels-playback-toggle');
+        const videos = Array.from(stage.querySelectorAll('.performance-reel'));
+        const desktop = window.matchMedia('(min-width: 921px)');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let active = 0;
+        let visible = !('IntersectionObserver' in window);
+        let paused = reducedMotion.matches;
+        let wasDesktop = desktop.matches;
+
+        const updateToggle = () => {
+          toggle.textContent = paused ? 'Play reels' : 'Pause reels';
+        };
+        const rewind = video => { try { video.currentTime = 0; } catch (_) {} };
+        const sync = () => {
+          const wide = desktop.matches;
+          const allowPlayback = visible && !paused && !document.hidden;
+          stage.dataset.mode = wide ? 'desktop' : 'mobile';
+          stage.dataset.activeReel = String(active + 1);
+          videos.forEach((video, index) => {
+            const selected = wide || index === active;
+            video.classList.toggle('is-active', index === active);
+            video.setAttribute('aria-hidden', String(!selected));
+            video.muted = true;
+            video.defaultMuted = true;
+            video.loop = wide;
+            if (selected && allowPlayback) {
+              video.preload = 'auto';
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+              if (!wide && index === (active + 1) % videos.length && allowPlayback) video.preload = 'auto';
+            }
+          });
+          updateToggle();
+        };
+
+        videos.forEach((video, index) => {
+          video.addEventListener('ended', () => {
+            if (desktop.matches || index !== active || paused) return;
+            active = (active + 1) % videos.length;
+            rewind(videos[active]);
+            sync();
+          });
+        });
+
+        const onLayoutChange = () => {
+          if (wasDesktop && !desktop.matches) {
+            active = 0;
+            videos.forEach(video => { video.pause(); rewind(video); });
+          }
+          wasDesktop = desktop.matches;
+          sync();
+        };
+        const listen = (query, callback) => {
+          if (query.addEventListener) query.addEventListener('change', callback);
+          else query.addListener(callback);
+        };
+        listen(desktop, onLayoutChange);
+        listen(reducedMotion, () => { paused = reducedMotion.matches; sync(); });
+        toggle.addEventListener('click', () => { paused = !paused; sync(); });
+        document.addEventListener('visibilitychange', sync);
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(entries => {
+            visible = entries.some(entry => entry.isIntersecting);
+            sync();
+          }, {threshold: .12});
+          observer.observe(stage);
+        }
+        sync();
+      }
+    };
+
     window.WaveformRenderer = WaveformRenderer;
     document.addEventListener('DOMContentLoaded', () => {
       hydrateAssets();
       ThemeController.init();
       NavController.init();
-      const performanceVideo = document.getElementById('about-performance-video');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        performanceVideo.autoplay = false;
-        performanceVideo.pause();
-      }
+      ReelGalleryController.init();
       AudioMixerEngine.init();
       WaveformRenderer.init();
       ReleasesController.init();
