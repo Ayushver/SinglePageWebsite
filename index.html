@@ -2659,6 +2659,32 @@
       #about-performance-video { width: min(100%, 360px); }
     }
   </style>
+  <style id="full-viewport-photo-banner">
+    #hero { min-height: 100svh; background: #100b12; }
+    #hero #hero-backdrop { display: block; position: absolute; inset: 0; background-size: cover; background-position: 62% center; opacity: .60; filter: blur(20px) saturate(1.08); transform: scale(1.08); }
+    #hero .hero__scrim { background: linear-gradient(180deg, rgba(16,11,18,.15), rgba(16,11,18,.08) 48%, rgba(16,11,18,.65)); }
+    #hero .hero__grid { position: relative; isolation: isolate; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-block: clamp(2rem,5vh,4rem); }
+    #hero .hero__copy { position: relative; z-index: 2; }
+    #hero .hero__media { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; transform: none; border-radius: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+    #hero .portrait-frame { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; overflow: hidden; border-radius: 0; -webkit-mask-image: none; mask-image: none; }
+    #hero .portrait-frame img, #hero .portrait-frame:hover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% center; transform: none; animation: none; filter: none; }
+    #hero .hero__media::after { background: linear-gradient(90deg, rgba(16,11,18,.82) 0%,rgba(16,11,18,.48) 30%,transparent 69%),linear-gradient(180deg,rgba(16,11,18,.13),transparent 24%,transparent 75%,rgba(16,11,18,.82)); }
+    #hero .hero__media::before { opacity: .12; }
+    #hero .hero__ctas { position: relative; z-index: 3; flex-wrap: wrap; align-items: center; }
+    #hero .hero-sound-toggle { border: 0; background: transparent; color: #fff8f4; min-height: 44px; padding: .45rem .5rem; font: inherit; font-size: .85rem; cursor: pointer; text-align: left; text-shadow: 0 1px 8px #000; }
+    #hero .hero-sound-toggle:hover { color: var(--accent); }
+    #hero .hero-sound-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 920px) {
+      #hero .hero__grid { align-items: center; justify-content: flex-end; padding-block: 0 1.25rem; }
+      #hero .hero__copy { display: contents; }
+      #hero .hero__media { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #hero #hero-backdrop { opacity: .85; filter: blur(17px) saturate(1.05); background-position: 64% center; }
+      #hero .portrait-frame img, #hero .portrait-frame:hover img { inset: auto; left: 0; top: 44%; width: 100%; height: auto; aspect-ratio: 1672 / 941; object-fit: contain; object-position: center; transform: translateY(-50%); -webkit-mask-image: linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent); mask-image: linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent); }
+      #hero .hero__media::after { background: linear-gradient(180deg,rgba(16,11,18,.10),transparent 25%,transparent 60%,rgba(16,11,18,.82) 93%); }
+      #hero .hero__ctas { width: min(100%,420px); margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+      #hero .hero-sound-toggle { grid-column: 1 / -1; text-align: center; justify-self: center; min-height: 34px; padding: .25rem .5rem; }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -2734,6 +2760,7 @@
           <div class="hero__ctas">
             <a href="#mixer" class="btn btn--primary">Explore Mixer →</a>
             <a href="#booking" class="btn btn--ghost">Book DJ RINK</a>
+            <button type="button" id="hero-sound-toggle" class="hero-sound-toggle" aria-pressed="false">♪ Play reel sound</button>
           </div>
           <div class="hero__meta">
             <div>Experience<strong>20+ Years Live</strong></div>
@@ -2784,7 +2811,7 @@
         <div class="about-performance reveal">
           <div class="about-video-stage">
             <video id="about-performance-video" autoplay muted loop playsinline controls preload="metadata" poster="./hero-video-poster.jpg" aria-label="DJ RINK live performance video">
-              <source src="./hero-video.mp4" type="video/mp4">
+              <source src="./hero-video-with-audio.mp4" type="video/mp4">
             </video>
           </div>
         </div>
@@ -4199,10 +4226,29 @@
       ThemeController.init();
       NavController.init();
       const performanceVideo = document.getElementById('about-performance-video');
+      const heroSoundToggle = document.getElementById('hero-sound-toggle');
+      const updateReelSound = () => {
+        const audible = !performanceVideo.muted && !performanceVideo.paused;
+        heroSoundToggle.textContent = audible ? '♪ Mute reel sound' : '♪ Play reel sound';
+        heroSoundToggle.setAttribute('aria-pressed', String(audible));
+      };
+      heroSoundToggle.addEventListener('click', async () => {
+        if (!performanceVideo.muted && !performanceVideo.paused) {
+          performanceVideo.muted = true;
+        } else {
+          performanceVideo.muted = false;
+          try { await performanceVideo.play(); } catch (error) {
+            performanceVideo.muted = true;
+          }
+        }
+        updateReelSound();
+      });
+      ['play', 'pause', 'volumechange'].forEach(event => performanceVideo.addEventListener(event, updateReelSound));
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         performanceVideo.autoplay = false;
         performanceVideo.pause();
       }
+      updateReelSound();
       AudioMixerEngine.init();
       WaveformRenderer.init();
       ReleasesController.init();
