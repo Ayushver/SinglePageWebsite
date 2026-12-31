@@ -14,14 +14,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
 
     :root {
 
-      --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-body: 'Inter', Arial, sans-serif;
+      --font-mono: var(--font-body);
       --nav-height: 68px;
       --container-max: 1360px;
       --gutter: clamp(1rem, 3.2vw, 2.5rem);
@@ -57,10 +57,10 @@
       --meter-low: #f5a623;
       --meter-mid: #ff66b2;
       --meter-peak: #ff2a78;
-      --font-display: 'Syne', 'Space Grotesk', sans-serif;
-      --display-case: uppercase;
-      --display-track: -0.04em;
-      --display-leading: 0.92;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+      --display-case: none;
+      --display-track: -0.015em;
+      --display-leading: 1.04;
       --wordmark-opacity: 0.9;
       --radius-card: 18px;
       --radius-inner: 12px;
@@ -106,10 +106,10 @@
       --meter-low: #e8a178;
       --meter-mid: #f3b996;
       --meter-peak: #f05a6c;
-      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
       --display-case: none;
-      --display-track: -0.02em;
-      --display-leading: 0.94;
+      --display-track: -0.015em;
+      --display-leading: 1.04;
       --wordmark-opacity: 0.16;
       --radius-card: 8px;
       --radius-inner: 5px;
@@ -155,10 +155,10 @@
       --meter-low: #9c6d1b;
       --meter-mid: #c9467e;
       --meter-peak: #a31052;
-      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
       --display-case: none;
-      --display-track: -0.025em;
-      --display-leading: 0.94;
+      --display-track: -0.015em;
+      --display-leading: 1.04;
       --wordmark-opacity: 0.1;
       --radius-card: 10px;
       --radius-inner: 6px;
@@ -204,10 +204,10 @@
       --meter-low: #c084fc;
       --meter-mid: #f2c15a;
       --meter-peak: #ff4fa3;
-      --font-display: 'Anton', Impact, sans-serif;
-      --display-case: uppercase;
-      --display-track: 0.015em;
-      --display-leading: 0.9;
+      --font-display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+      --display-case: none;
+      --display-track: -0.015em;
+      --display-leading: 1.04;
       --wordmark-opacity: 0.2;
       --radius-card: 10px;
       --radius-inner: 6px;
@@ -298,7 +298,7 @@
       gap: 0.6rem;
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 0.85rem;
@@ -333,8 +333,8 @@
       font-weight: 400;
     }
     .display-title em {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-style: italic;
+      font-family: inherit;
+      font-style: normal;
       font-weight: 400;
       color: var(--accent-text);
       text-transform: none;
@@ -363,7 +363,7 @@
       font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       white-space: nowrap;
     }
@@ -390,7 +390,7 @@
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
@@ -422,7 +422,7 @@
       min-height: 38px;
       padding: 0.45rem 0.85rem;
       font-size: 0.68rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.015em;
     }
 
     .reveal {
@@ -545,7 +545,7 @@
     }
     [data-palette="p2"] .brand__word,
     [data-palette="p3"] .brand__word { font-weight: 400; font-size: 1.45rem; }
-    [data-palette="p4"] .brand__word { font-weight: 400; letter-spacing: 0.04em; }
+    [data-palette="p4"] .brand__word { font-weight: 400; letter-spacing: 0.015em; }
 
     .nav-desktop {
       display: flex;
@@ -556,7 +556,7 @@
       position: relative;
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       text-decoration: none;
       color: var(--muted);
@@ -592,7 +592,7 @@
       background: var(--surface);
       font-family: var(--font-mono);
       font-size: 0.66rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       text-decoration: none;
       color: var(--ink-soft);
@@ -749,7 +749,7 @@
     }
     [data-palette="p2"] .hero__wordmark {
       font-weight: 400;
-      font-style: italic;
+      font-style: normal;
       text-transform: none;
       color: transparent;
       -webkit-text-stroke: 1px rgba(232, 161, 120, 0.26);
@@ -757,7 +757,7 @@
     }
     [data-palette="p3"] .hero__wordmark {
       font-weight: 400;
-      font-style: italic;
+      font-style: normal;
       text-transform: none;
       color: var(--ink);
       opacity: 0.08;
@@ -807,8 +807,8 @@
     [data-palette="p4"] .hero__title { font-weight: 400; }
     .hero__title em {
       display: block;
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-style: italic;
+      font-family: inherit;
+      font-style: normal;
       font-weight: 400;
       color: var(--accent-text);
       text-transform: none;
@@ -838,7 +838,7 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       animation: heroReveal 850ms var(--ease-out) 220ms both;
     }
@@ -926,7 +926,7 @@
     .portrait-frame__tag {
       font-family: var(--font-mono);
       font-size: 0.64rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: rgba(250, 247, 252, 0.78);
     }
@@ -951,7 +951,7 @@
       animation: marqueeMove 30s linear infinite;
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -1105,7 +1105,7 @@
       font-family: var(--font-mono);
       font-size: 0.68rem;
       color: var(--muted);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
     }
 
@@ -1133,7 +1133,7 @@
     .credential__label {
       font-family: var(--font-mono);
       font-size: 0.66rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 0.35rem;
@@ -1201,7 +1201,7 @@
       gap: 0.5rem;
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
     }
     .deck__id { font-weight: 600; }
@@ -1240,7 +1240,7 @@
       color: var(--ink-soft);
       font-family: var(--font-mono);
       font-size: 0.64rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
@@ -1276,7 +1276,7 @@
       font-family: var(--font-mono);
       font-size: 0.62rem;
       color: var(--muted);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.015em;
     }
 
     .deck__transport {
@@ -1335,7 +1335,7 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
@@ -1374,7 +1374,7 @@
       justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 0.62rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -1452,7 +1452,7 @@
       justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 0.66rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -1491,7 +1491,7 @@
       justify-content: space-between;
       font-family: var(--font-mono);
       font-size: 0.64rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 0.35rem;
@@ -1571,7 +1571,7 @@
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 500;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       cursor: pointer;
       transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
@@ -1663,7 +1663,7 @@
     .placeholder-tag {
       font-family: var(--font-mono);
       font-size: 0.58rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       padding: 0.22rem 0.45rem;
       border-radius: 3px;
@@ -1678,7 +1678,7 @@
     .release-sleeve__cat {
       font-family: var(--font-mono);
       font-size: 0.62rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--accent-text);
       margin-bottom: 0.25rem;
@@ -1712,7 +1712,7 @@
       font-family: var(--font-mono);
       font-size: 0.64rem;
       color: var(--ink-soft);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       margin-top: 0.25rem;
     }
@@ -1730,7 +1730,7 @@
       font-family: var(--font-mono);
       font-size: 0.62rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       cursor: pointer;
       transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
@@ -1847,7 +1847,7 @@
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--accent-text);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
     }
     .show-row__date small {
@@ -1903,7 +1903,7 @@
     .press-box__title {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--accent-text);
       margin: 0 0 0.55rem;
@@ -1955,7 +1955,7 @@
       display: block;
       font-family: var(--font-mono);
       font-size: 0.66rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
       margin-top: 0.22rem;
@@ -2002,7 +2002,7 @@
       font-family: var(--font-mono);
       font-size: 0.66rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--accent-2-text);
       margin-bottom: 0.28rem;
@@ -2052,7 +2052,7 @@
     .field label {
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -2159,7 +2159,7 @@
     .brief-card__title {
       font-family: var(--font-mono);
       font-size: 0.7rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--accent-text);
       font-weight: 600;
@@ -2215,7 +2215,7 @@
       line-height: 1.1;
     }
     [data-palette="p2"] .footer-motto,
-    [data-palette="p3"] .footer-motto { font-weight: 400; font-style: italic; }
+    [data-palette="p3"] .footer-motto { font-weight: 400; font-style: normal; }
     [data-palette="p4"] .footer-motto { font-weight: 400; }
     .footer-links {
       display: flex;
@@ -2224,7 +2224,7 @@
       align-items: center;
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
     }
     .footer-links a:not(.btn) {
@@ -2250,7 +2250,7 @@
       white-space: nowrap;
     }
     [data-palette="p2"] .footer-wordmark,
-    [data-palette="p3"] .footer-wordmark { font-weight: 400; font-style: italic; text-transform: none; }
+    [data-palette="p3"] .footer-wordmark { font-weight: 400; font-style: normal; text-transform: none; }
     [data-palette="p4"] .footer-wordmark { font-weight: 400; }
 
     .footer-bottom {
@@ -2261,7 +2261,7 @@
       gap: 0.6rem 1.2rem;
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -2442,6 +2442,81 @@
     .ach-card figcaption { font-size: 0; }
     .ach-card figcaption strong { font-size: 0.85rem; margin: 0; }
     #hero .hero__ctas { margin-top: 1.4rem; }
+  </style>
+  <style id="artist-typography">
+    /* One consistent artist identity across all four colour palettes. */
+    .display-title, [data-palette] .display-title {
+      font-size: clamp(2.45rem, 5.4vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+    .display-title em, .hero__title em {
+      font: inherit;
+      font-style: normal;
+      color: var(--accent-text);
+      letter-spacing: inherit;
+    }
+    #hero .hero__title {
+      font-size: clamp(2.15rem, 6.4vw, 5.75rem);
+      font-weight: 800;
+      line-height: 0.99;
+      letter-spacing: -0.018em;
+      overflow-wrap: normal;
+    }
+    #hero .hero__title em { font-weight: 700; }
+    [data-palette] .brand__word {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+    }
+    [data-palette] .mobile-drawer__link {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    [data-palette] .credential__value,
+    [data-palette] .release-sleeve__title,
+    [data-palette] .show-row__venue,
+    [data-palette] .acc-title,
+    [data-palette] .footer-motto,
+    [data-palette] .footer-wordmark {
+      font-weight: 700;
+      font-style: normal;
+    }
+    .ach-sub { font-family: var(--font-body); font-size: 1.05rem; font-weight: 600; }
+    .nav-link, .btn, .badge, .nav-audio-pill, .eyebrow,
+    .hero__meta, .vinyl-card__sub, .field label, .footer-links,
+    .footer-bottom, .press-box__title, .brief-card__title, .acc-sub,
+    .credential__label, .portrait-frame__tag, .spec-card__label {
+      font-family: var(--font-body);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .nav-link { font-size: 0.875rem; font-weight: 500; }
+    .btn { font-size: 0.875rem; font-weight: 600; }
+    .btn--sm { font-size: 0.78rem; }
+    .badge, .eyebrow, .nav-audio-pill { font-size: 0.75rem; font-weight: 500; }
+    .field label { font-size: 0.85rem; font-weight: 500; }
+    .field__error { font-size: 0.78rem; }
+    .deck__top, .deck__file-btn, .deck__wave-meta, .ctrl-btn,
+    .fader-control__head, .mixer-center__head, .xfade-box__labels, .filter-btn,
+    .release-meta__stats, .release-actions .deck-load {
+      font-family: var(--font-body);
+      letter-spacing: 0;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .deck__select { font-size: 0.875rem; }
+    .deck__file-btn, .ctrl-btn, .filter-btn, .release-actions .deck-load { font-weight: 600; text-transform: none; }
+    .deck__wave-meta { font-size: 0.7rem; }
+    .nav-desktop { gap: clamp(0.75rem, 1.7vw, 1.6rem); }
+    @media (max-width: 640px) {
+      #hero .hero__title { font-size: clamp(2rem, 8.4vw, 3.2rem); }
+      .display-title, [data-palette] .display-title { font-size: clamp(2.1rem, 8vw, 3.15rem); }
+      .badge { font-size: 0.7rem; }
+    }
   </style>
 </head>
 <body>
