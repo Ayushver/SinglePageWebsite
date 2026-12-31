@@ -2633,6 +2633,14 @@
       #hero .hero__media::before { opacity: .28; }
     }
   </style>
+  <style id="hero-title-removal">
+    #hero .hero-accessible-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (max-width: 920px) {
+      #hero .hero__grid { grid-template-rows: auto auto; padding-block-start: 0; }
+      #hero .hero__media { grid-row: 1; }
+      #hero .hero__ctas { grid-row: 2; }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -2704,10 +2712,7 @@
             <span class="badge">#5 Asia's Top 50 Djanes</span>
             <span class="badge badge--neutral">Mumbai, India</span>
           </div>
-          <h1 class="hero__title">
-            DJ RINK
-            <em>Own the Console.</em>
-          </h1>
+          <h1 class="hero-accessible-title">DJ RINK</h1>
           <p class="hero__intro">
             India's #1 Female DJ and certified sound engineer — blending Bollywood, Punjabi, deep house, afro house, and melodic techno across clubs, festivals, and international stages for over two decades.
           </p>
