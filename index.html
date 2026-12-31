@@ -2518,6 +2518,37 @@
       .badge { font-size: 0.7rem; }
     }
   </style>
+  <style id="hero-live-cover">
+    /* Full-bleed performance cover, with content on top of the image. */
+    #hero { min-height: 100svh; }
+    #hero .hero__grid { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 0; gap: 1.25rem; padding-block: clamp(3rem, 8vh, 6rem); isolation: isolate; }
+    #hero .hero__copy { display: contents; }
+    #hero .hero__copy > * { position: relative; z-index: 2; max-width: min(60%, 660px); }
+    #hero .hero__eyebrow-row { align-self: auto; margin: 0; gap: .5rem; }
+    #hero .hero__title { align-self: auto; max-width: min(60%, 660px); }
+    #hero .hero__ctas { align-self: auto; margin-top: .5rem; }
+    #hero .hero__media { position: absolute; inset: 0 auto 0 50%; width: 100vw; height: 100%; min-height: 0; transform: translateX(-50%); z-index: 0; margin: 0; animation: none; overflow: hidden; pointer-events: none; }
+    #hero .portrait-frame { inset: 0; width: 100%; height: 100%; overflow: hidden; -webkit-mask-image: none; mask-image: none; }
+    #hero .portrait-frame img, #hero .portrait-frame:hover img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: cover; object-position: 63% 48%; transform: scale(1.04); transform-origin: 65% 50%; animation: cover-motion 13s ease-in-out infinite alternate; filter: none; }
+    #hero .hero__media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(12,8,9,.87) 0%, rgba(12,8,9,.59) 31%, rgba(12,8,9,.10) 67%), linear-gradient(0deg, rgba(12,8,9,.72), transparent 35%, transparent 75%, rgba(12,8,9,.33)); }
+    #hero .hero__media::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 75% 35%, rgba(117,95,255,.14), transparent 62%); animation: cover-light 9s ease-in-out infinite alternate; }
+    #hero .hero__title { color: #fff8f4; }
+    #hero .hero__ctas .btn--ghost { color: #fff8f4; background: rgba(12,8,9,.55); border-color: rgba(255,255,255,.35); }
+    @keyframes cover-motion { from { transform: scale(1.04); } to { transform: scale(1.13) translate(-0.6%, 0.5%); } }
+    @keyframes cover-light { from { opacity: .3; } to { opacity: .8; } }
+    @media (max-width: 920px) {
+      #hero .hero__grid { flex: 1; min-height: calc(100svh - var(--nav-height) - 44px); justify-content: flex-end; padding-block: 1.5rem 2rem; gap: .85rem; }
+      #hero .hero__copy > *, #hero .hero__title { max-width: 100%; }
+      #hero .hero__eyebrow-row { margin-bottom: auto; align-self: flex-start; }
+      #hero .hero__title { font-size: clamp(3rem, 10vw, 5rem); line-height: .98; }
+      #hero .hero__title em { max-width: 100%; }
+      #hero .hero__ctas { margin-top: .55rem; gap: .6rem; flex-wrap: wrap; }
+      #hero .hero__ctas .btn { padding-inline: 1rem; }
+      #hero .portrait-frame img, #hero .portrait-frame:hover img { object-position: 65% center; transform-origin: 65% 50%; }
+      #hero .hero__media::after { background: linear-gradient(0deg, rgba(12,8,9,.88) 0%, rgba(12,8,9,.55) 30%, transparent 65%, rgba(12,8,9,.30) 100%), linear-gradient(90deg, rgba(12,8,9,.24), transparent 75%); }
+    }
+    @media (prefers-reduced-motion: reduce) { #hero .portrait-frame img, #hero .portrait-frame:hover img, #hero .hero__media::before { animation: none; } }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
