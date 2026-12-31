@@ -2741,6 +2741,49 @@
       #mixer .mixer-head { flex-direction: row; flex-wrap: wrap; }
     }
   </style>
+  <style id="booking-page-layout">
+    #booking {
+      background: var(--bg);
+      padding-block: clamp(2.5rem, 6vw, 5rem);
+      min-height: 0;
+    }
+    #booking > .container { max-width: 1160px; width: 100%; }
+    #booking .booking-grid { display: block; width: 100%; }
+    #booking .booking-form {
+      display: flex; flex-direction: column;
+      width: 100%; max-width: none; padding: 0; margin: 0;
+      border: 0; border-radius: 0; box-shadow: none; background: transparent;
+      gap: clamp(1.2rem, 2.3vw, 1.8rem);
+    }
+    #booking .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.25rem); }
+    #booking .field { min-width: 0; gap: .6rem; }
+    #booking .field label { color: var(--ink); font-family: var(--font-body); font-size: .94rem; font-weight: 600; line-height: 1.35; text-transform: none; letter-spacing: 0; }
+    #booking .field input, #booking .field select, #booking .field textarea {
+      font-family: var(--font-body); font-size: 1rem; min-height: 54px; width: 100%; min-width: 0;
+      padding: .85rem 1rem; border: 1px solid var(--line-strong); border-radius: 6px;
+      background: var(--surface); color: var(--ink); box-shadow: none;
+    }
+    #booking .field input::placeholder, #booking .field textarea::placeholder { color: var(--muted); opacity: 1; }
+    #booking .field select { cursor: pointer; }
+    #booking .field textarea { min-height: 128px; resize: vertical; }
+    #booking .field input:focus, #booking .field select:focus, #booking .field textarea:focus { border-color: var(--accent-text); box-shadow: 0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent); }
+    #booking .field.is-invalid input, #booking .field.is-invalid select, #booking .field.is-invalid textarea { border-color: #f04438; }
+    #booking .field__error { font-family: var(--font-body); font-size: .8rem; }
+    #booking .booking-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+    #booking .booking-actions .btn { min-height: 50px; padding-inline: 1.5rem; }
+    #booking #booking-feedback { margin: 0 !important; }
+    #booking #booking-feedback:empty { display: none; }
+    @media (min-width: 921px) { #booking { min-height: calc(100svh - var(--nav-height)); display: flex; align-items: center; } }
+    @media (max-width: 640px) {
+      #booking { padding-block: 2rem 2.5rem; }
+      #booking > .container { padding-inline: clamp(16px,5vw,24px); }
+      #booking .form-row { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+      #booking .booking-form { gap: 1.25rem; }
+      #booking .field input, #booking .field select, #booking .field textarea { font-size: 16px; min-height: 50px; }
+      #booking .booking-actions { flex-direction: column; align-items: stretch; gap: .7rem; }
+      #booking .booking-actions .btn { width: 100%; justify-content: center; }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -3087,7 +3130,7 @@
     <section id="booking" class="section section--alt">
       <div class="container">
         <div class="booking-grid">
-          <form class="booking-form reveal" id="booking-form" aria-label="Booking enquiry" novalidate>
+          <form class="booking-form" id="booking-form" aria-label="Booking enquiry" novalidate>
             <div class="form-row">
               <div class="field" id="field-name">
                 <label for="bk-name">Name <span>*</span></label>
@@ -3154,7 +3197,7 @@
               <textarea id="bk-notes" name="notes" placeholder="Genre preferences, lineup timings, sound system, or venue capacity..."></textarea>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;padding-top:0.35rem;">
+            <div class="booking-actions">
               <button type="submit" class="btn btn--primary" id="booking-submit">Send Booking Inquiry →</button>
               <button type="reset" class="btn btn--ghost" id="bk-reset">Clear Form</button>
             </div>
