@@ -2630,6 +2630,8 @@
           <div class="hero__ctas">
             <a href="#mixer" class="btn btn--primary">Explore Mixer →</a>
             <a href="#booking" class="btn btn--ghost">Book DJ RINK</a>
+            <button type="button" class="btn btn--ghost hero-music-toggle" id="hero-music-toggle" aria-pressed="false">▶ Play music</button>
+            <audio id="hero-music" src="./djrink-hero-original.mp3" preload="none" loop></audio>
           </div>
           <div class="hero__meta">
             <div>Experience<strong>20+ Years Live</strong></div>
@@ -4198,6 +4200,29 @@ document.querySelectorAll('#achievements .ach-row').forEach(function (row) {
   addEventListener('resize', update);
   update();
 });
+</script>
+<script>
+(() => {
+  const music = document.getElementById('hero-music');
+  const toggle = document.getElementById('hero-music-toggle');
+  if (!music || !toggle) return;
+  music.volume = 0.65;
+  function sync() {
+    toggle.setAttribute('aria-pressed', String(!music.paused));
+    toggle.textContent = music.paused ? '▶ Play music' : 'Ⅱ Pause music';
+  }
+  toggle.addEventListener('click', async () => {
+    if (!music.paused) { music.pause(); return; }
+    try { await music.play(); } catch (error) { toggle.textContent = 'Retry music'; }
+  });
+  music.addEventListener('play', sync);
+  music.addEventListener('pause', sync);
+  music.addEventListener('error', () => { toggle.textContent = 'Music unavailable'; });
+  document.querySelectorAll('a[href="#mixer"], a[href="#booking"]').forEach(link => link.addEventListener('click', () => music.pause()));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { if (!entries[0].isIntersecting) music.pause(); }, { threshold: 0.15 }).observe(document.getElementById('hero'));
+  }
+})();
 </script>
 </body>
 </html>
