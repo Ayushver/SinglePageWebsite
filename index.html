@@ -2550,7 +2550,7 @@
     @media (prefers-reduced-motion: reduce) { #hero .portrait-frame img, #hero .portrait-frame:hover img, #hero .hero__media::before { animation: none; } }
   </style>
   <style id="hero-mobile-photo-blend">
-    /* Center the complete landscape photo first, then the headline and calls to action. */
+    /* Center the headline, complete photograph and booking actions in that order. */
     @media (max-width: 920px) {
       #hero { background: #120c17; min-height: 0; }
       #hero #hero-backdrop {
@@ -2566,12 +2566,12 @@
         grid-template-rows: auto auto auto;
         justify-content: stretch; align-content: start; align-items: center;
         justify-items: center; min-height: 0;
-        flex: 0 0 auto; gap: 1.2rem; padding-block: 0 2.15rem;
+        flex: 0 0 auto; gap: 1.2rem; padding-block: 1.65rem 2.15rem;
       }
       #hero .hero__copy { display: contents; }
       #hero .hero__eyebrow-row { display: none; }
       #hero .hero__media {
-        grid-column: 1; grid-row: 1; position: relative;
+        grid-column: 1; grid-row: 2; position: relative;
         inset: auto; justify-self: center; transform: none;
         width: 100vw; height: auto; aspect-ratio: 1672 / 941;
         max-height: none; min-height: 0; overflow: hidden; margin: 0;
@@ -2590,7 +2590,7 @@
       #hero .hero__media::after { background: linear-gradient(180deg, transparent 75%, rgba(12,8,9,.12)); }
       #hero .hero__media::before { opacity: .25; }
       #hero .hero__title {
-        grid-row: 2; width: 100%; align-self: center; justify-self: center;
+        grid-row: 1; width: 100%; align-self: center; justify-self: center;
         text-align: center; font-size: clamp(2.75rem, 10.3vw, 5.1rem);
         line-height: 1.02; max-width: 100%; text-shadow: 0 2px 15px rgba(0,0,0,.48);
       }
