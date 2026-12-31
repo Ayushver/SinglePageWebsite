@@ -2647,6 +2647,49 @@
       .brand .brand-logo { width: 108px; }
     }
   </style>
+  <style id="hero-video-blend">
+    /* A quiet, edge-to-edge performance backdrop using the supplied portrait clip. */
+    #hero { background: #100b12; }
+    #hero #hero-backdrop {
+      display: block; inset: 0; background-image: url('./hero-video-poster.jpg');
+      background-size: cover; background-position: center 48%;
+      opacity: .30; filter: blur(44px) saturate(.8); transform: scale(1.12);
+    }
+    #hero .hero__scrim { background: linear-gradient(180deg, rgba(14,9,13,.55), rgba(14,9,13,.30) 45%, #100b12); }
+    #hero .hero__media { border: 0; border-radius: 0; overflow: hidden; }
+    #hero .portrait-frame { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; overflow: hidden; -webkit-mask-image: none; mask-image: none; }
+    #hero-background-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; object-position: center;
+      opacity: .68; filter: saturate(.88); pointer-events: none;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 82%, transparent);
+      mask-image: linear-gradient(180deg, transparent, #000 10%, #000 82%, transparent);
+    }
+    #hero .hero__media::before { animation: none; background: none; }
+    #hero .hero__media::after {
+      background: linear-gradient(180deg, rgba(16,11,18,.2), transparent 23%, transparent 69%, #100b12);
+    }
+    #hero .hero__ctas { position: relative; z-index: 3; }
+    @media(min-width: 921px) {
+      #hero .hero__grid { isolation: isolate; }
+      #hero .hero__media { position: absolute; inset: 0 -5% 0 34%; width: auto; height: 100%; aspect-ratio: auto; align-self: stretch; }
+      #hero .portrait-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #hero-background-video { object-position: 66% 50%; }
+      #hero .hero__media::after { background: linear-gradient(90deg,#100b12,transparent 27%,transparent 80%,#100b12),linear-gradient(180deg,#100b12 0%,transparent 18%,transparent 77%,#100b12 100%); }
+      #hero .hero__copy { position: relative; z-index: 2; }
+    }
+    @media(max-width: 920px) {
+      #hero .hero__grid { grid-template-rows: auto auto; gap: .75rem; padding-block: 0 1.65rem; }
+      #hero .hero__media { position: relative; grid-row: 1; width: 100vw; height: clamp(360px,64svh,640px); aspect-ratio: auto; margin: 0; }
+      #hero-background-video { opacity: .72; object-fit: contain; }
+      #hero .hero__ctas { grid-row: 2; margin-top: 0; }
+      #hero .hero__media::after { background: linear-gradient(90deg, #100b12 0%, transparent 7%, transparent 93%, #100b12 100%),linear-gradient(180deg,rgba(16,11,18,.45),transparent 15%,transparent 76%,#100b12); }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      #hero-background-video { display: none; }
+      #hero .portrait-frame { background: url('./hero-video-poster.jpg') center / contain no-repeat; opacity: .65; }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -2733,7 +2776,7 @@
         <div class="hero__media">
           <div class="hero__aura" aria-hidden="true"></div>
           <figure class="portrait-frame" style="margin:0;">
-            <img id="hero-portrait" alt="DJ performing at Royale Club with green lasers and a cheering crowd" />
+            <video id="hero-background-video" autoplay muted loop playsinline preload="metadata" poster="./hero-video-poster.jpg" aria-hidden="true" tabindex="-1"><source src="./hero-video.mp4" type="video/mp4"></video>
             <figcaption class="portrait-frame__caption">
               <div>
                 <div class="portrait-frame__tag">Reference Portrait</div>
@@ -3274,10 +3317,17 @@
     }
 
     function hydrateAssets() {
-      document.getElementById('hero-portrait').src = ASSETS.portrait;
+      const heroVideo = document.getElementById('hero-background-video');
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const applyVideoMotion = () => {
+        if (motionPreference.matches) { heroVideo.autoplay = false; heroVideo.pause(); }
+        else { heroVideo.muted = true; heroVideo.play().catch(() => {}); }
+      };
+      applyVideoMotion();
+      if (motionPreference.addEventListener) motionPreference.addEventListener('change', applyVideoMotion);
       document.getElementById('vinyl-art').src = ASSETS.vinyl;
       document.getElementById('flyer-img').src = ASSETS.flyer;
-      document.getElementById('hero-backdrop').style.backgroundImage = `url("${ASSETS.portrait}")`;
+
     }
 
     const ThemeController = {
