@@ -2705,6 +2705,27 @@
       #hero .hero-sound-toggle { grid-column: 1 / -1; text-align: center; justify-self: center; min-height: 34px; padding: .25rem .5rem; }
     }
   </style>
+  <style id="simplified-content">
+    .section-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .section-simple-title { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem,3vw,2.35rem); line-height: 1.12; }
+    #about .about-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+    #about .about-details { display: none; }
+    #about .about-performance { width: 100%; }
+    #mixer .mixer-head { align-items: center; margin-bottom: 1rem; }
+    #releases .releases-grid, #riders .rider-scroll { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem 0 1rem; overscroll-behavior-x: contain; scrollbar-width: thin; }
+    #releases .releases-grid > * { flex: 0 0 clamp(210px,24vw,300px); min-width: 0; scroll-snap-align: start; }
+    #riders .rider-scroll { margin-top: 1rem; }
+    .rider-card { flex: 0 0 clamp(220px,28vw,315px); min-width: 0; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 1.1rem; }
+    .rider-card h3 { margin: 0 0 .85rem; font-size: 1.15rem; }
+    .rider-card dl { margin: 0; display: grid; gap: .8rem; }
+    .rider-card dt { font-weight: 600; color: var(--ink); font-size: .87rem; }
+    .rider-card dd { margin: .22rem 0 0; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+    #booking { padding-top: clamp(1.5rem,4vw,3.5rem); }
+    @media(max-width: 640px) {
+      #releases .releases-grid > *, #riders .rider-card { flex-basis: min(78%, 285px); }
+      #mixer .mixer-head { flex-direction: row; flex-wrap: wrap; }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -2724,7 +2745,6 @@
         <a href="#about" class="nav-link">About</a>
         <a href="#mixer" class="nav-link">Mixer</a>
         <a href="#releases" class="nav-link">Releases</a>
-        <a href="#shows" class="nav-link">Shows</a>
         <a href="#riders" class="nav-link">Riders</a>
         <a href="#booking" class="nav-link">Booking</a>
       </nav>
@@ -2744,12 +2764,11 @@
 
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__links">
-      <a href="#about" class="mobile-drawer__link">About <span>02</span></a>
-      <a href="#mixer" class="mobile-drawer__link">Mixer <span>03</span></a>
-      <a href="#releases" class="mobile-drawer__link">Releases <span>04</span></a>
-      <a href="#shows" class="mobile-drawer__link">Shows <span>05</span></a>
-      <a href="#riders" class="mobile-drawer__link">Riders <span>06</span></a>
-      <a href="#booking" class="mobile-drawer__link">Booking <span>07</span></a>
+      <a href="#about" class="mobile-drawer__link">About</a>
+      <a href="#mixer" class="mobile-drawer__link">Mixer</a>
+      <a href="#releases" class="mobile-drawer__link">Releases</a>
+      <a href="#riders" class="mobile-drawer__link">Riders</a>
+      <a href="#booking" class="mobile-drawer__link">Booking</a>
     </div>
     <div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
       <a href="#mixer" class="btn btn--ghost" style="flex:1">Explore Mixer</a>
@@ -2780,7 +2799,6 @@
           <div class="hero__ctas">
             <a href="#mixer" class="btn btn--primary">Explore Mixer →</a>
             <a href="#booking" class="btn btn--ghost">Book DJ RINK</a>
-            <button type="button" id="hero-sound-toggle" class="hero-sound-toggle" aria-pressed="false">♪ Play reel sound</button>
           </div>
           <div class="hero__meta">
             <div>Experience<strong>20+ Years Live</strong></div>
@@ -2836,9 +2854,8 @@
           </div>
         </div>
 
-        <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow__num">02</span> Artist Overview</div>
-          <h2 class="display-title">Breaking barriers <em>with beats.</em></h2>
+        <div class="about-details reveal">
+          <h2 class="section-visually-hidden">About DJ RINK</h2>
           <div class="bio-prose">
             <p>
               Ranked <strong>#5 in Asia's Top 50 Djanes</strong> by Djane Mag and celebrated as India's #1 Female DJ, <strong>DJ RINK</strong> has spent over two decades commanding dancefloors across Mumbai, Dubai, Goa, Delhi NCR, Kolkata, and international tour stages.
@@ -2873,15 +2890,9 @@
     <section id="mixer" class="section section--alt">
       <div class="container">
         <div class="mixer-head reveal">
-          <div>
-            <div class="eyebrow"><span class="eyebrow__num">03</span> Interactive Mixer</div>
-            <h2 class="display-title">Step up to <em>the decks.</em></h2>
-            <p class="lead">
-              Two decks powered by Web Audio with real 3-band EQ, equal-power crossfader, cue reset, animated waveforms, and live audio-reactive metering.
-            </p>
-          </div>
+          <h2 class="section-simple-title">Mixer</h2>
           <div class="mixer-status-row">
-            <span class="badge badge--accent2">Demo Audio · Replaceable</span>
+            <span class="badge badge--accent2">Demo audio</span>
             <button type="button" class="btn btn--ghost btn--sm" id="mixer-stop-all">Stop All</button>
           </div>
         </div>
@@ -3031,13 +3042,7 @@
     <section id="releases" class="section">
       <div class="container">
         <div class="section-head-split reveal">
-          <div>
-            <div class="eyebrow"><span class="eyebrow__num">04</span> Releases &amp; Albums</div>
-            <h2 class="display-title">Selected <em>discography.</em></h2>
-            <p class="lead">
-              Official singles, Bollywood &amp; Punjabi remixes, and Bollygram editions sourced from DJ RINK's reference listings. Missing cover art is marked as a placeholder.
-            </p>
-          </div>
+          <h2 class="section-simple-title">Releases</h2>
           <div class="filter-bar" role="tablist" aria-label="Filter releases by category">
             <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (12)</button>
             <button type="button" class="filter-btn" data-filter="remix" role="tab" aria-selected="false">Remixes (8)</button>
@@ -3046,92 +3051,21 @@
           </div>
         </div>
 
-        <div class="releases-grid reveal" id="releases-grid"></div>
-      </div>
-    </section>
-
-    <section id="shows" class="section section--alt">
-      <div class="container">
-        <div class="section-head-split reveal">
-          <div>
-            <div class="eyebrow"><span class="eyebrow__num">05</span> Shows &amp; Tours</div>
-            <h2 class="display-title">Live.</h2>
-            <p class="lead">
-              Club nights, festival mainstages, and tour stops drawn from reference materials. Confirm final schedule and availability through booking.
-            </p>
-          </div>
-          <a href="#booking" class="btn btn--ghost">Request Tour Date</a>
-        </div>
-
-        <div class="shows-layout">
-          <article class="flyer-card reveal">
-            <div class="flyer-card__media">
-              <img id="flyer-img" alt="Girl Power event flyer featuring DJ RINK at Roycee Kolkata, Hyatt Regency" />
-            </div>
-            <div class="flyer-card__caption">
-              <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
-                <span class="badge">Reference Flyer</span>
-                <span class="badge badge--neutral">Sample Date</span>
-              </div>
-              <h3 class="flyer-card__title">Girl Power — Roycee Kolkata</h3>
-              <p class="flyer-card__meta">
-                Hyatt Regency, Kolkata · Flyer lists 21.11.26 (Sat, 10 PM onwards)<br />
-                Lineup on flyer: Ritika (12:30–2:30 AM) // DJ RINK (2:30 AM till closing)
-              </p>
-              <div style="padding-top:0.35rem;">
-                <button type="button" class="btn btn--primary btn--sm" data-inquire-city="Kolkata" data-inquire-type="Club Night">Inquire for Similar Event</button>
-              </div>
-            </div>
-          </article>
-
-          <div class="reveal">
-            <div class="sample-banner" role="note">
-              <span class="badge badge--accent2">Sample Content</span>
-              <span>Show dates and venue stops below are derived from reference prototypes and should be verified before publishing.</span>
-            </div>
-
-            <div class="shows-list" id="shows-list"></div>
-          </div>
-        </div>
+        <div class="releases-grid reveal" id="releases-grid" tabindex="0" role="region" aria-label="Music releases"></div>
       </div>
     </section>
 
     <section id="riders" class="section">
-      <div class="container riders-layout">
-        <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow__num">06</span> Riders &amp; Press Kit</div>
-          <h2 class="display-title">What the night <em>needs.</em></h2>
-          <p class="lead">
-            Standard technical, travel, backstage, and hospitality expectations for domestic and international bookings. Expand each panel to review requirements.
-          </p>
-
-          <div class="press-box">
-            <h3 class="press-box__title">Press Kit Availability</h3>
-            <p>
-              No downloadable press-kit files are attached in this prototype. High-resolution press photos, vector logo, verified biography, and signed rider documents can be requested directly via the booking brief or <strong>@djrinkindia</strong>.
-            </p>
-            <a href="#booking" class="btn btn--ghost btn--sm">Request Press Kit →</a>
-          </div>
-        </div>
-
-        <div class="accordion reveal" id="riders-accordion"></div>
+      <div class="container">
+        <h2 class="section-simple-title">Riders</h2>
+        <div class="rider-scroll reveal" id="riders-accordion" tabindex="0" role="region" aria-label="Technical and travel requirements"></div>
       </div>
     </section>
 
     <section id="booking" class="section section--alt">
       <div class="container">
-        <div class="section-head-split reveal">
-          <div>
-            <div class="eyebrow"><span class="eyebrow__num">07</span> Booking</div>
-            <h2 class="display-title">Book <em>DJ RINK.</em></h2>
-            <p class="lead">
-              Clubs, festivals, luxury weddings, corporate events, and international tours. Fill in the brief below and submit it securely. Your inquiry will be saved and shared with the DJ RINK management team.
-            </p>
-          </div>
-        </div>
-
         <div class="booking-grid">
-          <form class="booking-form reveal" id="booking-form" novalidate>
+          <form class="booking-form reveal" id="booking-form" aria-label="Booking enquiry" novalidate>
             <div class="form-row">
               <div class="field" id="field-name">
                 <label for="bk-name">Name <span>*</span></label>
@@ -3252,23 +3186,16 @@
       { id: 'bollygram7',  title: 'Ruk Ja O Dil Deewane',    artist: 'Bollygram 7th Edition (Retro)',    cat: 'bollygram', bpm: 124, key: '4A',  style: 'retro',   rootHz: 49.00, url: 'https://www.youtube.com/watch?v=0RaJniZkcpU', audioUrl: null, artwork: 'https://img.youtube.com/vi/0RaJniZkcpU/hqdefault.jpg' }
     ];
 
-    const SHOWS_DATA = [
-      { dateLabel: 'Sample Date', tag: 'Tour Stop',     venue: 'Dubai World Tour Set',   city: 'Dubai, UAE · High-Energy Mainstage', bookingCity: 'Dubai',     bookingType: 'International Tour' },
-      { dateLabel: 'Sample Date', tag: 'Club Night',    venue: 'Mumbai Club Takeover',   city: 'Mumbai, IN · Bollywood & Commercial', bookingCity: 'Mumbai',    bookingType: 'Club Night' },
-      { dateLabel: 'Sample Date', tag: 'Festival',      venue: 'Festival Mainstage',     city: 'Goa, IN · Sunset Deep & Afro House',  bookingCity: 'Goa',       bookingType: 'Festival' },
-      { dateLabel: 'Sample Date', tag: 'Club Night',    venue: 'Delhi NCR Live Club Mix', city: 'Delhi NCR, IN · Punjabi & Commercial', bookingCity: 'Delhi NCR', bookingType: 'Club Night' }
-    ];
-
     const RIDERS_DATA = [
       {
         num: '01',
         title: 'Technical Rider',
         sub: 'Booth & Sound Equipment',
         items: [
-          { label: 'Media Players',  detail: '2× Pioneer DJ CDJ-3000 (linked via Ethernet, latest firmware).' },
-          { label: 'Mixer',          detail: '1× Pioneer DJ DJM-A9 or DJM-V10 mixer.' },
-          { label: 'Booth Monitors', detail: '2× High-headroom stereo booth monitors.' },
-          { label: 'Microphone',     detail: '1× Wireless or wired dynamic mic on a dedicated channel.' }
+          { label: 'Media Players',  detail: '2× CDJ-3000, linked via Ethernet; latest firmware.' },
+          { label: 'Mixer',          detail: '1× DJM-A9 or DJM-V10.' },
+          { label: 'Booth Monitors', detail: '2× high-headroom stereo monitors.' },
+          { label: 'Microphone',     detail: '1× dynamic mic, dedicated channel.' }
         ]
       },
       {
@@ -3276,9 +3203,9 @@
         title: 'Travel & Transport',
         sub: 'Domestic & International',
         items: [
-          { label: 'Air Travel', detail: 'Round-trip business or flexible air travel for artist + tour manager.' },
-          { label: 'Transfers',  detail: 'Dedicated airport, hotel, and venue ground transfers.' },
-          { label: 'Vehicle',    detail: 'Clean, air-conditioned SUV throughout the booking.' }
+          { label: 'Air Travel', detail: 'Round-trip business or flexible flights, artist + manager.' },
+          { label: 'Transfers',  detail: 'Airport, hotel and venue transfers.' },
+          { label: 'Vehicle',    detail: 'Clean, air-conditioned SUV.' }
         ]
       },
       {
@@ -3286,9 +3213,9 @@
         title: 'Artist Room',
         sub: 'Backstage Hospitality',
         items: [
-          { label: 'Green Room',   detail: 'Private, secure, well-lit dressing room with mirror.' },
-          { label: 'Refreshments', detail: 'Chilled bottled water, fresh juices, and hot tea/coffee.' },
-          { label: 'Stage Essentials', detail: '2× Fresh clean stage towels.' }
+          { label: 'Green Room',   detail: 'Private, secure, lit dressing room with mirror.' },
+          { label: 'Refreshments', detail: 'Water, fresh juice, tea or coffee.' },
+          { label: 'Stage Essentials', detail: '2× clean stage towels.' }
         ]
       },
       {
@@ -3296,9 +3223,9 @@
         title: 'Accommodation',
         sub: 'Hotel & Schedule',
         items: [
-          { label: 'Hotel',   detail: '5-star hotel accommodation in a prime city location.' },
-          { label: 'Dining',  detail: 'Breakfast and post-show dining included.' },
-          { label: 'Timings', detail: 'Flexible check-in / late check-out aligned with flights.' }
+          { label: 'Hotel',   detail: '5-star hotel, central location.' },
+          { label: 'Dining',  detail: 'Breakfast and post-show dining.' },
+          { label: 'Timings', detail: 'Flexible check-in/out around flights.' }
         ]
       }
     ];
@@ -3322,7 +3249,6 @@
 
     function hydrateAssets() {
       document.getElementById('hero-portrait').src = ASSETS.portrait;
-      document.getElementById('flyer-img').src = ASSETS.flyer;
       document.getElementById('hero-backdrop').style.backgroundImage = `url("${ASSETS.portrait}")`;
     }
 
@@ -4018,68 +3944,15 @@
       }
     };
 
-    const ShowsController = {
-      init() {
-        const list = document.getElementById('shows-list');
-        list.innerHTML = SHOWS_DATA.map(s => `
-          <div class="show-row">
-            <div class="show-row__date">${s.dateLabel}<small>${s.tag}</small></div>
-            <div>
-              <div class="show-row__venue">${s.venue}</div>
-              <div class="show-row__city">${s.city}</div>
-            </div>
-            <button type="button" class="btn btn--ghost btn--sm" data-inquire-city="${s.bookingCity}" data-inquire-type="${s.bookingType}">Inquire</button>
-          </div>
-        `).join('');
-
-        document.querySelectorAll('[data-inquire-city]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.getElementById('bk-city').value = btn.dataset.inquireCity;
-            document.getElementById('bk-type').value = btn.dataset.inquireType;
-            document.getElementById('booking').scrollIntoView({ behavior: REDUCED_MOTION() ? 'auto' : 'smooth' });
-            setTimeout(() => document.getElementById('bk-name').focus({ preventScroll: true }), 450);
-            showToast(`Pre-filled ${btn.dataset.inquireCity} inquiry.`);
-          });
-        });
-      }
-    };
-
     const RidersController = {
       init() {
         const root = document.getElementById('riders-accordion');
-        root.innerHTML = RIDERS_DATA.map((r, i) => `
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" id="rider-trigger-${i}" aria-expanded="${i === 0 ? 'true' : 'false'}" aria-controls="rider-panel-${i}">
-              <span class="acc-num">${r.num}</span>
-              <span>
-                <span class="acc-title">${r.title}</span>
-                <span class="acc-sub">${r.sub}</span>
-              </span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="acc-panel ${i === 0 ? 'is-open' : ''}" id="rider-panel-${i}" role="region" aria-labelledby="rider-trigger-${i}">
-              <div class="acc-panel__inner">
-                <div class="acc-specs">
-                  ${r.items.map(it => `
-                    <div class="spec-card">
-                      <div class="spec-card__label">${it.label}</div>
-                      <div class="spec-card__detail">${it.detail}</div>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-            </div>
-          </div>
+        root.innerHTML = RIDERS_DATA.map(r => `
+          <article class="rider-card">
+            <h3>${r.title}</h3>
+            <dl>${r.items.map(it => `<div><dt>${it.label}</dt><dd>${it.detail}</dd></div>`).join('')}</dl>
+          </article>
         `).join('');
-
-        root.querySelectorAll('.acc-trigger').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const expanded = btn.getAttribute('aria-expanded') === 'true';
-            const panel = document.getElementById(btn.getAttribute('aria-controls'));
-            btn.setAttribute('aria-expanded', String(!expanded));
-            panel.classList.toggle('is-open', !expanded);
-          });
-        });
       }
     };
 
@@ -4246,33 +4119,13 @@
       ThemeController.init();
       NavController.init();
       const performanceVideo = document.getElementById('about-performance-video');
-      const heroSoundToggle = document.getElementById('hero-sound-toggle');
-      const updateReelSound = () => {
-        const audible = !performanceVideo.muted && !performanceVideo.paused;
-        heroSoundToggle.textContent = audible ? '♪ Mute reel sound' : '♪ Play reel sound';
-        heroSoundToggle.setAttribute('aria-pressed', String(audible));
-      };
-      heroSoundToggle.addEventListener('click', async () => {
-        if (!performanceVideo.muted && !performanceVideo.paused) {
-          performanceVideo.muted = true;
-        } else {
-          performanceVideo.muted = false;
-          try { await performanceVideo.play(); } catch (error) {
-            performanceVideo.muted = true;
-          }
-        }
-        updateReelSound();
-      });
-      ['play', 'pause', 'volumechange'].forEach(event => performanceVideo.addEventListener(event, updateReelSound));
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         performanceVideo.autoplay = false;
         performanceVideo.pause();
       }
-      updateReelSound();
       AudioMixerEngine.init();
       WaveformRenderer.init();
       ReleasesController.init();
-      ShowsController.init();
       RidersController.init();
       BookingController.init();
       initReveals();
