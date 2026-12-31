@@ -2633,12 +2633,19 @@
       #hero .hero__media::before { opacity: .28; }
     }
   </style>
-  <style id="hero-title-removal">
-    #hero .hero-accessible-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  <style id="official-logo">
+    /* Present only the artwork in the supplied image; no artwork is redrawn. */
+    .logo-crop { display: block; position: relative; overflow: hidden; aspect-ratio: 472 / 180; flex-shrink: 0; mix-blend-mode: screen; }
+    .logo-crop > img { display: block; position: absolute; top: 0; left: -19.279661%; width: 138.559322%; max-width: none; height: auto; }
+    .brand .brand-logo { width: 110px; }
+    [data-palette="p3"] .brand-logo { mix-blend-mode: normal; background: #000; border-radius: 4px; }
+    #hero .hero-logo { width: min(100%, 410px); max-width: 100%; margin: 0; }
     @media (max-width: 920px) {
-      #hero .hero__grid { grid-template-rows: auto auto; padding-block-start: 0; }
-      #hero .hero__media { grid-row: 1; }
-      #hero .hero__ctas { grid-row: 2; }
+      #hero .hero__grid { grid-template-rows: auto auto auto; padding-block-start: 1.1rem; }
+      #hero .hero-logo { grid-row: 1; justify-self: center; align-self: center; width: min(75vw, 340px); }
+      #hero .hero__media { grid-row: 2; }
+      #hero .hero__ctas { grid-row: 3; }
+      .brand .brand-logo { width: 108px; }
     }
   </style>
 </head>
@@ -2654,10 +2661,7 @@
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="#hero" class="brand" aria-label="DJ RINK Home">
-        <span class="brand__mark" aria-hidden="true">★</span>
-        <span class="brand__word">DJ RINK</span>
-      </a>
+      <a href="#hero" class="brand" aria-label="DJ RINK Home"><span class="logo-crop brand-logo" aria-hidden="true"><img src="./dj-rink-logo.png" alt="" width="654" height="352" decoding="async"></span></a>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
         <a href="#about" class="nav-link">About</a>
@@ -2712,7 +2716,7 @@
             <span class="badge">#5 Asia's Top 50 Djanes</span>
             <span class="badge badge--neutral">Mumbai, India</span>
           </div>
-          <h1 class="hero-accessible-title">DJ RINK</h1>
+          <h1 class="logo-crop hero-logo"><img src="./dj-rink-logo.png" alt="DJ RINK" width="654" height="352" decoding="async"></h1>
           <p class="hero__intro">
             India's #1 Female DJ and certified sound engineer — blending Bollywood, Punjabi, deep house, afro house, and melodic techno across clubs, festivals, and international stages for over two decades.
           </p>
